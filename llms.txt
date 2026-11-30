@@ -41,6 +41,8 @@
 - [Plugins for Logic Pro](https://pluginsforbreakfast.com/plugins/for/logic-pro/): Audio Unit plugins for Logic Pro on Mac: EQ, compressor, reverb, delay, tape saturation, clipper, glitch and one-dial mastering. Apple-notarised installers, 3-day free trial.
 - [Plugins for Ableton Live](https://pluginsforbreakfast.com/plugins/for/ableton-live/): VST3 and AU plugins for Ableton Live on Mac and Windows: glitch, granular, filter, delay, reverb, saturation, clipper and one-dial mastering. Tested in Ableton Live, 3-day free trial.
 - [Plugins for Pro Tools](https://pluginsforbreakfast.com/plugins/for/pro-tools/): AAX plugins for Pro Tools on Mac: EQ, compressor, gate, clipper, reverb, delay, tape saturation and one-dial mastering. PACE-signed, Apple-notarised installers, 3-day free trial.
+- [An all-in-one mixing plugin bundle for $50 or less](https://pluginsforbreakfast.com/plugins/for/mixing-plugin-bundle-under-50/): One plugin bundle that covers a whole mix: EQ, compressor, gate, clipper, saturation, tape, reverb, delay, chorus, filter, auto-pan, glitch, granular and mastering. All 16 plugins for $50 or less, AU, VST3 and AAX on Mac, VST3 on Windows.
+- [Cheap and free plugins for FL Studio beginners (2026)](https://pluginsforbreakfast.com/plugins/for/fl-studio-beginners/): A beginner's guide to plugins in FL Studio: what the stock plugins already cover, which free and cheap VST3 plugins fill the gaps, how to install them, and what a full set costs. Updated for 2026.
 
 ## Key pages
 

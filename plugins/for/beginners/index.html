@@ -25,6 +25,8 @@ ul.grid img{display:block;width:100%;height:auto;aspect-ratio:10/7;object-fit:co
 ul.grid b{display:block;padding:10px 14px 0;font-family:Fraunces,Georgia,serif;font-size:18px}
 ul.grid span{display:block;padding:0 14px 12px;color:var(--soft);font-size:14px}
 ol.picks{padding-left:22px}ol.picks li{margin:0 0 10px}
+.pricebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:17px}
+ul.jobs{padding-left:20px}ul.jobs li{margin:0 0 8px}
 .more a{display:inline-block;margin:0 8px 8px 0;font-weight:700;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--fg)}
 </style>
 </head>
@@ -37,6 +39,7 @@ ol.picks{padding-left:22px}ol.picks li{margin:0 0 10px}
 <p class="bf" data-until="2026-12-02T00:00:00Z" style="background:#2b1d16;color:#ffe08a;border-radius:14px;padding:12px 16px;font-weight:700">Black Friday: all 16 plugins for <b>$<span class="fp">29</span></b> with the Full Fridge (was $50), until 1 December. <a style="color:#ffe08a" href="/black-friday/">See the deals</a></p><script>addEventListener("load",()=>{const f=(window.CONFIG||{}).fridgeFlash||{};const on=f.until&&Date.now()<Date.parse(f.until);document.querySelectorAll(".fp").forEach(e=>{if(on)e.textContent=f.price});document.querySelectorAll("[data-until]").forEach(e=>{if(Date.now()>Date.parse(e.dataset.until))e.remove()})})</script>
 <p>You only need five tools to finish a song: an EQ, a compressor, a reverb, something for loudness and something to master with. Learn those and everything else is seasoning.</p>
 <p>Each of these shows you what it is doing while you turn it, so you learn what an EQ curve or a compressor actually does as you go.</p>
+
 
 <h2>What to reach for</h2>
 <ol class="picks">
@@ -64,11 +67,12 @@ ol.picks{padding-left:22px}ol.picks li{margin:0 0 10px}
 <details><summary>Can I try them before buying?</summary><p>Yes. Every plugin has a 3-day free trial, and Butter Spread, our stereo widener, comes with a free licence.</p></details>
 <details><summary>Which formats do they come in?</summary><p>AU, VST3 and AAX on Mac (Apple-notarised installers) and VST3 on Windows 10 and 11.</p></details>
 <h2>More menus</h2>
-<p class="more"><a href="../lofi/">Lo-fi</a><a href="../vocals/">Vocals</a><a href="../drums/">Drums</a><a href="../mastering/">Mastering</a><a href="../creative-effects/">Creative effects</a><a href="../hip-hop-and-trap/">Hip hop and trap</a><a href="../fl-studio/">FL Studio</a><a href="../logic-pro/">Logic Pro</a><a href="../ableton-live/">Ableton Live</a><a href="../pro-tools/">Pro Tools</a></p>
+<p class="more"><a href="../lofi/">Lo-fi</a><a href="../vocals/">Vocals</a><a href="../drums/">Drums</a><a href="../mastering/">Mastering</a><a href="../creative-effects/">Creative effects</a><a href="../hip-hop-and-trap/">Hip hop and trap</a><a href="../fl-studio/">FL Studio</a><a href="../logic-pro/">Logic Pro</a><a href="../ableton-live/">Ableton Live</a><a href="../pro-tools/">Pro Tools</a><a href="../mixing-plugin-bundle-under-50/">Bundle for $50 or less</a><a href="../fl-studio-beginners/">FL Studio beginners</a></p>
 <div data-listjoin></div>
 </main>
 <footer>© 2026 Plugins for Breakfast by Escaé Studios, London · We make delicious plugins · <a href="/work-with-us/">Work with us</a> · <a href="../../../privacy.html">Privacy</a> · <a href="../../../terms.html">Terms</a> · <a href="mailto:chef@pluginsforbreakfast.com">chef@pluginsforbreakfast.com</a></footer>
-<script src="/config.js"></script><script src="/assets/listjoin.js" defer></script>
+<script src="/config.js"></script><script src="/sold.js"></script><script src="/assets/listjoin.js" defer></script>
+
 <!-- pfb-nobadge --><style>[id*="netlify" i],[class*="netlify" i],netlify-badge,netlify-drawer,iframe[src*="netlify" i],a[href*="netlify.com" i]{display:none!important}</style><script>(()=>{const k=n=>{try{const s=((n.tagName||"")+" "+(n.id||"")+" "+(typeof n.className=="string"?n.className:"")+" "+(n.src||"")+" "+(n.href||"")).toLowerCase();if(s.includes("netlify"))n.remove();}catch(e){}};const sweep=()=>document.querySelectorAll("body *").forEach(k);new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){k(n);n.querySelectorAll&&n.querySelectorAll("*").forEach(k)}}))).observe(document.documentElement,{childList:true,subtree:true});addEventListener("load",sweep);})()</script>
 <script src="/assets/search.js?v=20261115" defer></script>
 </body>
