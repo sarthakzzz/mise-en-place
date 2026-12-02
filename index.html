@@ -1108,7 +1108,8 @@ function refresh(){
   // basket discount (Moonbase automatic offer, no code): 2 plugins 10%, 3 = 15%, 4+ = 20%; taken off at checkout, best single discount wins
   // only while plugins are at full price: a STEP coupon already beats it and offers don't stack
   let bdOff = 0;
-  if (CONFIG.simplePricing || PRICE.plugin >= ((CONFIG.priceSteps || {}).plugin?.max || 29)) { const n = plugins.length; bdOff = n >= 4 ? 20 : n === 3 ? 15 : n === 2 ? 10 : 0;
+  // basketDeal: false hides the 2/3/4+ plugin basket discount (three plans only, Sarthak 2 Dec); true brings it back
+  if (CONFIG.basketDeal !== false && (CONFIG.simplePricing || PRICE.plugin >= ((CONFIG.priceSteps || {}).plugin?.max || 29))) { const n = plugins.length; bdOff = n >= 4 ? 20 : n === 3 ? 15 : n === 2 ? 10 : 0;
     const t = n === 1 ? '🥞 Stack the plate! Add one more plugin and both get <b>10% off</b>.' : n === 2 ? '🥞 Two on the plate: <b>10% off</b> at checkout. Add a third for <b>15%</b>.' : n === 3 ? '🥞 Three on the plate: <b>15% off</b> at checkout. A fourth makes it <b>20%</b>.' : n >= 4 ? '🥞 A proper feast: <b>20% off</b> your plugins at checkout.' : '';
     if (t) hintEl.insertAdjacentHTML('beforeend', `<div class="catch-note">${t}</div>`); }
   if (window.pfbCatch) hintEl.insertAdjacentHTML('beforeend', pfbCatch.note(cart));

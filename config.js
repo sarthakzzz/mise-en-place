@@ -56,6 +56,7 @@ window.CONFIG = {
   // lifetimeBuy: false until the $99 Gumroad link exists (Moonbase still charges the old lifetime price), so we never show $99 and charge more
   plans: { club: false, monthly: false, lifetimeBuy: false },
   flatPrices: { plugin: 19, fridge: 50, lifetime: 99 },
+  basketDeal: false,                          // hides the 2/3/4+ plugins 10/15/20% basket discount line; true shows it again
   clubPrice: 90,                              // Breakfast Club price (a promotion, renewals also $90; shown as $150 struck through)
   clubVariation: 'breakfast-club',            // Breakfast Club: the yearly ($150) price's variation ID on the full-fridge bundle
 
