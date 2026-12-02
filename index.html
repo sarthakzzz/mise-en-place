@@ -338,6 +338,10 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px dashed #d8c29d;font-weight:800}
 .total span:last-child{font-family:var(--display);font-size:30px}
 .cart .checkout{margin-top:14px;width:100%}
+#gumco{display:flex;align-items:center;justify-content:center;text-decoration:none}#gumco[hidden],#gumList[hidden],#gumWays[hidden]{display:none}
+.cart.has-gum #checkout{background:transparent;color:inherit;border:2px solid currentColor;box-shadow:none;margin-top:10px;padding-top:10px;padding-bottom:10px;font-size:15px}
+.gum-ways{margin-top:6px;text-align:center}.gum-list{display:grid;gap:8px;margin-top:12px}.gum-list p{margin:0;font-size:13px;opacity:.8}
+.gum-list a{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;border:2px solid currentColor;color:inherit;text-decoration:none;font-weight:800;font-size:14px}.gum-list a span{opacity:.8;font-weight:600}
 .cart .fine{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:10px}.cart .sure{font-weight:700;margin-top:6px}
 
 /* sign-up pop-up */
@@ -764,11 +768,14 @@ body.waitlist .countdown{display:inline-flex}
   <ul class="items" id="items"></ul>
   <div id="hint"></div>
   <div class="total"><span>Total</span><span id="total">$0</span></div>
-  <button class="btn btn-orange checkout" id="checkout" type="button"><span class="ico" data-food="cookie"></span>Checkout</button>
+  <a class="btn btn-orange checkout gumroad-button" id="gumco" href="https://breakfastplugins.gumroad.com/l/full-fridge?wanted=true&src=site" target="_blank" rel="noopener" data-gumroad-overlay-checkout="true" hidden><span class="ico" data-food="cookie"></span>Quick checkout</a>
+  <div class="fine gum-ways" id="gumWays" hidden>Card, Apple Pay, Google Pay or PayPal · just your email, no address</div>
+  <div class="gum-list" id="gumList" hidden></div>
+  <button class="btn btn-orange checkout" id="checkout" type="button"><span class="ico" data-food="basket"></span>Moonbase checkout</button>
   <div class="fine" id="fine">Secure checkout, freshly laid. Prices in USD, tax added at checkout.</div>
   <div class="fine" id="codeLine" hidden></div>
   <div class="fine sure">&#128274; Secure card payment · instant download · every plugin has a 3-day free trial</div>
-  <div class="fine" data-addrnote>Secure checkout by Moonbase. It asks for your billing address (for tax), then you're done in about a minute.</div>
+  <div class="fine" id="mbNote">Moonbase checkout asks for your billing address (for tax).</div>
 </aside>
 
 <div class="pop-back" id="popBack" hidden>
@@ -1104,7 +1111,8 @@ function refresh(){
   itemsEl.innerHTML = cart.length ? cart.map((id, i) => { const p = PRODUCTS[id]; return `<li class="item"><span class="fi">${FOOD[p.food]()}</span><div><b>${p.name}</b><small>${p.sub}</small></div><span class="pr">$${p.price}</span><button class="rm" type="button" data-rm="${i}" aria-label="Remove ${p.name}">${FOOD.pretzel()}</button></li>`; }).join('')
     : `<li class="empty"><div class="plate">${FOOD.plate()}</div>Your plate is empty, and the Chef is sad. Pick something tasty from the menu.</li>`;
   const plugins = cart.filter(id => !PRODUCTS[id].plan && !PRODUCTS[id].free), plan = cart.find(id => PRODUCTS[id].plan);
-  hintEl.innerHTML = plugins.length && !plan ? `<div class="hintbox"><span>Hungry for everything? Raid the <b>Full Fridge Bundle</b>: all 16 plugins for $${PRODUCTS.fridge.price}.</span><button class="btn btn-solid" type="button" id="swap" style="background:var(--ink);color:var(--butter)">Swap</button></div>` : '';
+  const sumP = plugins.reduce((t, id) => t + PRODUCTS[id].price, 0);
+  hintEl.innerHTML = plugins.length && !plan ? `<div class="hintbox"><span>${plugins.length >= 3 && sumP >= PRODUCTS.fridge.price ? `These ${plugins.length} plugins come to $${sumP}. The <b>Full Fridge</b> gives you all 16 for $${PRODUCTS.fridge.price}.` : `Hungry for everything? Raid the <b>Full Fridge Bundle</b>: all 16 plugins for $${PRODUCTS.fridge.price}.`}</span><button class="btn btn-solid" type="button" id="swap" style="background:var(--ink);color:var(--butter)">Swap</button></div>` : '';
   // basket discount (Moonbase automatic offer, no code): 2 plugins 10%, 3 = 15%, 4+ = 20%; taken off at checkout, best single discount wins
   // only while plugins are at full price: a STEP coupon already beats it and offers don't stack
   let bdOff = 0;
@@ -1123,6 +1131,7 @@ function refresh(){
     if (woo.ready) { const wins = (bdOff > woo.off ? 1 : 0) + (md && md !== woo.md ? 1 : 0) + (fruit > woo.fruit ? 1 : 0);
       if (wins) { woo.count += wins; woohoo(woo.count > 1 ? 'Woohoo, another discount!' : 'Woohoo, a discount!'); } }
     woo.off = bdOff; woo.md = md; woo.fruit = fruit; woo.ready = true; }
+  try { gumFill(); } catch (e) {}
   document.getElementById('checkout').disabled = !cart.length;
   document.getElementById('checkout').style.opacity = cart.length ? 1 : .5;
 }
@@ -1161,7 +1170,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 { const id = new URLSearchParams(location.search).get('add'); if (id && PRODUCTS[id]) addEventListener('load', () => { try { storeUsed = true; window.pfbEvent && pfbEvent('url-add-' + id); } catch (e) {} const b = document.querySelector(`[data-add="${id}"]`) || document.getElementById('basketBtn'); if (!cart.includes(id)) add(id, b); const go = new URLSearchParams(location.search).has('go'); setTimeout(() => { try { go ? pfbGoCheckout() : openCart(); } catch (e) {} }, 900); history.replaceState(null, '', location.pathname + location.hash); }); }
 // one click to pay: open the basket, then press Checkout as soon as the Moonbase checkout is ready (up to ~12 s; otherwise the basket stays open)
 let pfbGo = false, coStarted = 0;
-function pfbGoCheckout(){ openCart(); let n = 0; const t = setInterval(() => { n++; if (window.Moonbase && mbReady) { clearInterval(t); pfbGo = true; document.getElementById('checkout').click(); } else if (n > 48) { clearInterval(t); document.getElementById('fine').textContent = 'The checkout is taking its time. Tap Checkout to try again.'; try { pfbEvent('checkout-notready'); } catch (e) {} } }, 250); }
+function pfbGoCheckout(){ openCart(); const gc = document.getElementById('gumco'); if (gc && !gc.hidden && !(window.pfbCode && pfbCode())) { gumOpen(gc); return; } let n = 0; const t = setInterval(() => { n++; if (window.Moonbase && mbReady) { clearInterval(t); pfbGo = true; document.getElementById('checkout').click(); } else if (n > 48) { clearInterval(t); document.getElementById('fine').textContent = 'The checkout is taking its time. Tap Checkout to try again.'; try { pfbEvent('checkout-notready'); } catch (e) {} } }, 250); }
 // checkout rescue (24 Nov): remember that a checkout was started, so coming back without paying shows the saved basket again
 const coMark = on => { try { on ? sessionStorage.setItem('pfb-co', '1') : sessionStorage.removeItem('pfb-co'); } catch (e) {} };
 function stillHungry(){ coMark(false); if (!cart.length) return; openCart(); document.getElementById('fine').textContent = cart.includes('fridge') ? 'Still hungry? Your Full Fridge is saved right here.' : 'Still hungry? Your basket is saved right here.'; try { pfbEvent('checkout-back'); } catch (e) {} }
@@ -1175,6 +1184,28 @@ document.getElementById('cartClose').addEventListener('click', closeCart);
 shade.addEventListener('click', closeCart);
 itemsEl.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; mbSync = false; cart.splice(+b.dataset.rm, 1); save(); sfx.crunch(); refresh(); });
 hintEl.addEventListener('click', e => { if (!e.target.closest('#swap')) return; cart = ['fridge']; save(); sfx.ding(); refresh(); say('Fridge raided! Swapped for the Full Fridge Bundle.'); });
+// GUMROAD quick checkout (2 Dec): overlay on our page via gumroad.js; without it the link simply opens Gumroad in a new tab.
+// One item: the big button. Several: one button per item (Gumroad keeps them in its own cart). Lifetime is Gumroad-only.
+const GUM = CONFIG.gumroad || null;
+const gumUrl = id => GUM && GUM.products && GUM.products[id] ? GUM.base + GUM.products[id] + (GUM.query || '') : '';
+let gumReady = false;
+if (GUM) { const sc = document.createElement('script'); sc.src = 'https://gumroad.com/js/gumroad.js'; sc.async = true; sc.onload = () => { gumReady = true; }; document.head.appendChild(sc); }
+// one-click path: wait for gumroad.js (up to ~5 s) so the overlay opens on our page; otherwise the basket stays open with the button ready
+function gumOpen(a){ let n = 0; const t = setInterval(() => { n++; if (gumReady) { clearInterval(t); setTimeout(() => a.click(), 400); } else if (n > 20) clearInterval(t); }, 250); }
+function gumFill(){
+  const gc = document.getElementById('gumco'), ways = document.getElementById('gumWays'), list = document.getElementById('gumList'), mb = document.getElementById('checkout'), note = document.getElementById('mbNote');
+  if (!gc) return;
+  const paid = cart.filter(id => PRODUCTS[id] && !PRODUCTS[id].free), urls = paid.map(gumUrl), ok = GUM && paid.length && urls.every(Boolean);
+  cartEl.classList.toggle('has-gum', !!ok);
+  gc.hidden = !(ok && paid.length === 1); ways.hidden = !ok;
+  if (ok && paid.length === 1) { gc.href = urls[0]; gc.dataset.id = paid[0]; }
+  list.hidden = !(ok && paid.length > 1);
+  list.innerHTML = ok && paid.length > 1 ? '<p>Quick checkout, one tap per item:</p>' + paid.map((id, i) => `<a class="gumroad-button" href="${urls[i]}" target="_blank" rel="noopener" data-gumroad-overlay-checkout="true" data-id="${id}">${PRODUCTS[id].name}<span>$${PRODUCTS[id].price}</span></a>`).join('') : '';
+  const life = cart.includes('lifetime');   // Moonbase can't sell the $99 Lifetime Pass
+  mb.hidden = life && !!ok; if (note) note.hidden = mb.hidden;
+}
+document.getElementById('gumco')?.addEventListener('click', e => { try { window.pfbEvent && pfbEvent('gumroad-' + (e.currentTarget.dataset.id || 'go')); } catch (x) {} coMark(true); });
+document.getElementById('gumList')?.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; try { window.pfbEvent && pfbEvent('gumroad-' + a.dataset.id); } catch (x) {} coMark(true); });
 document.getElementById('checkout').addEventListener('click', async () => {
   const fine = document.getElementById('fine'), btn = document.getElementById('checkout');
   if (!window.Moonbase || !mbReady) { fine.textContent = 'The checkout is still warming up. Give it a second and try again.'; return; }

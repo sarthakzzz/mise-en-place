@@ -53,8 +53,12 @@ window.CONFIG = {
   ladders: { every: 100, plugin: [19, 21, 23, 25, 27, 29], monthly: [7, 7.5, 8, 8.5, 9, 10], fridge: [50, 60, 70, 80, 90, 100], club: [75, 90, 105, 120, 135, 150], lifetime: [150, 170, 190, 210, 230, 250] },
   // THREE PLANS (Sarthak 2 Dec): only singles $19, Full Fridge $50 and Lifetime $99 on the site, one fixed price each, nothing crossed out.
   // The rest is hidden, not deleted: set club / monthly to true to bring them back; drop flatPrices to restore the "rising as we sell" ladder.
-  // lifetimeBuy: false until the $99 Gumroad link exists (Moonbase still charges the old lifetime price), so we never show $99 and charge more
-  plans: { club: false, monthly: false, lifetimeBuy: false },
+  plans: { club: false, monthly: false },   // lifetimeBuy: false shows 'Opening soon' on the Lifetime button instead of selling it
+  // GUMROAD (2 Dec, Autopilot): main checkout, overlay on our page, card / Apple Pay / Google Pay / PayPal, no address. Moonbase stays as the second option and for trials.
+  // Lifetime ($99) sells only on Gumroad: Moonbase still has the old lifetime price, so the Moonbase button hides when Lifetime is in the basket.
+  gumroad: { base: 'https://breakfastplugins.gumroad.com/l/', query: '?wanted=true&src=site', products: { fridge: 'full-fridge', lifetime: 'lifetime',
+    oc: 'orange-crusher', pc: 'popping-candy', ss: 'spice-shelf-eq', ps: 'popcorn-sandwich-compressor', sd: 'spaghetti-delay', ff: 'food-fight', bo: 'bread-oven-reverb',
+    ct: 'cherry-on-the-top-mastering', gp: 'ghost-pepper-clipper', hp: 'hot-o-pan', gg: 'gummy-gate', mc: 'milkshake-chorus', bt: 'burnt-toast-tape-machine', nf: 'noodle-filter', mg: 'muesli-granular' } },
   flatPrices: { plugin: 19, fridge: 50, lifetime: 99 },
   basketDeal: false,                          // hides the 2/3/4+ plugins 10/15/20% basket discount line; true shows it again
   clubPrice: 90,                              // Breakfast Club price (a promotion, renewals also $90; shown as $150 struck through)
