@@ -53,7 +53,8 @@ window.CONFIG = {
   ladders: { every: 100, plugin: [19, 21, 23, 25, 27, 29], monthly: [7, 7.5, 8, 8.5, 9, 10], fridge: [50, 60, 70, 80, 90, 100], club: [75, 90, 105, 120, 135, 150], lifetime: [150, 170, 190, 210, 230, 250] },
   // THREE PLANS (Sarthak 2 Dec): only singles $19, Full Fridge $50 and Lifetime $99 on the site, one fixed price each, nothing crossed out.
   // The rest is hidden, not deleted: set club / monthly to true to bring them back; drop flatPrices to restore the "rising as we sell" ladder.
-  plans: { club: false, monthly: false },
+  // lifetimeBuy: false until the $99 Gumroad link exists (Moonbase still charges the old lifetime price), so we never show $99 and charge more
+  plans: { club: false, monthly: false, lifetimeBuy: false },
   flatPrices: { plugin: 19, fridge: 50, lifetime: 99 },
   clubPrice: 90,                              // Breakfast Club price (a promotion, renewals also $90; shown as $150 struck through)
   clubVariation: 'breakfast-club',            // Breakfast Club: the yearly ($150) price's variation ID on the full-fridge bundle

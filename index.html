@@ -1056,6 +1056,7 @@ if (CONFIG.simplePricing) { const st = PRICE.step, usd = v => '$' + (Number.isIn
   // THREE PLANS (Sarthak 2 Dec): Club and Monthly Pass stay in the page but hidden unless CONFIG.plans turns them on
   { const PL = CONFIG.plans || {club: true, monthly: true};
     if (!PL.club) delete PRODUCTS.club; if (!PL.monthly) delete PRODUCTS.monthly;
+    if (PL.lifetimeBuy === false) { delete PRODUCTS.lifetime; const b = document.querySelector('#lifetimeTier [data-add="lifetime"]'); if (b) { b.disabled = true; b.removeAttribute('data-add'); b.innerHTML = 'Opening soon'; b.style.opacity = '.65'; b.style.cursor = 'default'; } }
     document.querySelectorAll('[data-plan]').forEach(e => { if (PL[e.dataset.plan]) e.removeAttribute('data-plan'); });
     if (PL.club) document.querySelector('#order .tiers')?.classList.add('four'); }
   const passes = document.querySelector('.passes'), m = S.monthly;
