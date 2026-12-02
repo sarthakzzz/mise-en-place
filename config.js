@@ -51,6 +51,10 @@ window.CONFIG = {
   bfBonus: 'Bonus: grab the Full Fridge by 1 Dec and our 17th plugin, Jelly Wobble, lands in your account free on 15 Dec.',  // Sarthak said yes 14 Nov
   bfBonusUntil: '2026-12-01T23:59:00Z',  // hidden everywhere from this moment
   ladders: { every: 100, plugin: [19, 21, 23, 25, 27, 29], monthly: [7, 7.5, 8, 8.5, 9, 10], fridge: [50, 60, 70, 80, 90, 100], club: [75, 90, 105, 120, 135, 150], lifetime: [150, 170, 190, 210, 230, 250] },
+  // THREE PLANS (Sarthak 2 Dec): only singles $19, Full Fridge $50 and Lifetime $99 on the site, one fixed price each, nothing crossed out.
+  // The rest is hidden, not deleted: set club / monthly to true to bring them back; drop flatPrices to restore the "rising as we sell" ladder.
+  plans: { club: false, monthly: false },
+  flatPrices: { plugin: 19, fridge: 50, lifetime: 99 },
   clubPrice: 90,                              // Breakfast Club price (a promotion, renewals also $90; shown as $150 struck through)
   clubVariation: 'breakfast-club',            // Breakfast Club: the yearly ($150) price's variation ID on the full-fridge bundle
 
@@ -82,6 +86,8 @@ window.CONFIG = {
     readme: '/butter-spread/read-me-first/'
   }
 };
+// flatPrices: every ladder becomes one fixed step, so no page shows 'Rising to' or a later price
+(() => { const C = window.CONFIG, F = C.flatPrices; if (F && C.ladders) for (const k in F) C.ladders[k] = [F[k]]; })();
 
 // Visitor counter (no cookies): loads only when CONFIG.goatcounter is set, and never on local test pages.
 (() => { const c = window.CONFIG.goatcounter; if (!c || !/pluginsforbreakfast\.com$/.test(location.hostname)) return;

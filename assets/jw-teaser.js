@@ -16,5 +16,5 @@
   boxes.forEach(b => { b.className = 'jwt';
     b.innerHTML = `<picture><source srcset="/assets/launch/jelly-wobble-480.webp" type="image/webp"><img src="/assets/launch/jelly-wobble-480.jpg" alt="The Jelly Wobble plugin window: a needle-felt jelly on a dessert board" width="480" height="336" loading="lazy"></picture>
 <div><span class="k">Coming 15 Dec · plugin #17</span><b>Jelly Wobble</b><p>Draw a wobble and it pumps your track in time, like sidechain ducking you can shape.</p>
-<small>Free for every Full Fridge bought by 1 December. Breakfast Club and Lifetime members get it too.</small></div>`; });
+<small>Free for every Full Fridge bought by 1 December, and for Lifetime Pass holders.</small></div>`; });
 })();
