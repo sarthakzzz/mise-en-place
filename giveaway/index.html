@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giveaway: win the whole fridge · Plugins for Breakfast</title>
-<meta name="description" content="Three producers win all 16 Plugins for Breakfast plugins. Free to enter with your email, 20 to 30 November 2026. Entries are closed. The draw is running a little late: winners will be emailed this week.">
+<meta name="description" content="Three producers win all 16 Plugins for Breakfast plugins. Free to enter with your email, 20 to 30 November 2026. Winners drawn at random on 2 December and emailed by The Chef.">
 <link rel="canonical" href="https://pluginsforbreakfast.com/giveaway/">
 <meta property="og:title" content="Win the whole fridge: all 16 Plugins for Breakfast">
 <meta property="og:description" content="Three winners. Free to enter, just an email. Closes 30 November 2026.">
@@ -72,9 +72,9 @@ ol.rules{padding-left:22px}ol.rules li{margin:8px 0}
       <div><b>3 winners</b><span>Each gets the Full Fridge: all 16 plugins (Mac and Windows)</span></div>
       <div><b>Opens</b><span>Fri 20 Nov 2026, 00:00 UK time</span></div>
       <div><b>Closes</b><span>Mon 30 Nov 2026, 23:59 UK time</span></div>
-      <div><b>Draw</b><span>At random, running a little late: winners emailed this week</span></div>
+      <div><b>Draw</b><span>Drawn at random on Wed 2 Dec</span></div>
     </div>
-    <p class="small">Winners hear from chef@pluginsforbreakfast.com this week and have 7 days to reply, or we draw again. One entry per person.</p>
+    <p class="small">Winners hear from chef@pluginsforbreakfast.com by email and have 7 days to reply, or we draw again. One entry per person.</p>
   </div>
 </div>
 
@@ -105,7 +105,7 @@ ol.rules{padding-left:22px}ol.rules li{margin:8px 0}
   const q = new URLSearchParams(location.search), pv = q.get('preview');
   const f = document.getElementById('gwForm'), btn = document.getElementById('gwBtn'), msg = document.getElementById('gwMsg'), box = document.getElementById('entry');
   const state = () => pv === 'open' ? 'open' : pv === 'closed' ? 'closed' : pv === 'soon' ? 'soon' : Date.now() < OPEN ? 'soon' : Date.now() > CLOSE ? 'closed' : 'open';
-  const closed = () => { box.innerHTML = '<div class="done"><p class="big-emoji" aria-hidden="true">🍽️</p><h2 style="margin:0 0 6px">Entries are closed.</h2><p style="margin:0">The draw is running a little late: winners will be emailed this week. Thank you for pulling up a chair!</p></div>'; };
+  const closed = () => { box.innerHTML = '<div class="done"><p class="big-emoji" aria-hidden="true">🍽️</p><h2 style="margin:0 0 6px">This giveaway has closed.</h2><p style="margin:0">Three winners were drawn at random on 2 December and are hearing from us by email. Thank you for pulling up a chair!</p></div>'; };
   const apply = () => { const s = state();
     if (s === 'closed') return closed();
     if (s === 'soon') { btn.disabled = true; btn.textContent = 'Entries open 20 November'; msg.className = 'msg'; msg.textContent = "The oven is still warming up. Come back on Friday 20 November (00:00 UK time) to enter."; }
