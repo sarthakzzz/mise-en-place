@@ -768,11 +768,11 @@ body.waitlist .countdown{display:inline-flex}
   <ul class="items" id="items"></ul>
   <div id="hint"></div>
   <div class="total"><span>Total</span><span id="total">$0</span></div>
-  <a class="btn btn-orange checkout gumroad-button" id="gumco" href="https://breakfastplugins.gumroad.com/l/full-fridge?wanted=true&src=site" target="_blank" rel="noopener" data-gumroad-overlay-checkout="true" hidden><span class="ico" data-food="cookie"></span>Quick checkout</a>
+  <a class="btn btn-orange checkout" id="gumco" href="https://breakfastplugins.gumroad.com/l/full-fridge?wanted=true&src=site" target="_blank" rel="noopener" data-gumroad-overlay-checkout="true" hidden><span class="ico" data-food="cookie"></span>Quick checkout</a>
   <div class="fine gum-ways" id="gumWays" hidden>Card, Apple Pay, Google Pay or PayPal · just your email, no address</div>
   <div class="gum-list" id="gumList" hidden></div>
   <button class="btn btn-orange checkout" id="checkout" type="button"><span class="ico" data-food="basket"></span>Moonbase checkout</button>
-  <div class="fine" id="fine">Secure checkout, freshly laid. Prices in USD, tax added at checkout.</div>
+  <div class="fine" id="fine">Secure checkout, freshly laid. Prices in US dollars; quick checkout may show them in your local currency.</div>
   <div class="fine" id="codeLine" hidden></div>
   <div class="fine sure">&#128274; Secure card payment · instant download · every plugin has a 3-day free trial</div>
   <div class="fine" id="mbNote">Moonbase checkout asks for your billing address (for tax).</div>
@@ -1189,7 +1189,7 @@ hintEl.addEventListener('click', e => { if (!e.target.closest('#swap')) return; 
 const GUM = CONFIG.gumroad || null;
 const gumUrl = id => GUM && GUM.products && GUM.products[id] ? GUM.base + GUM.products[id] + (GUM.query || '') : '';
 let gumReady = false;
-if (GUM) { const sc = document.createElement('script'); sc.src = 'https://gumroad.com/js/gumroad.js'; sc.async = true; sc.onload = () => { gumReady = true; }; document.head.appendChild(sc); }
+const gumLoad = () => { if (!GUM || gumLoad.done) return; gumLoad.done = true; const sc = document.createElement('script'); sc.src = 'https://gumroad.com/js/gumroad.js'; sc.async = true; sc.onload = () => { gumReady = true; }; document.head.appendChild(sc); };
 // one-click path: wait for gumroad.js (up to ~5 s) so the overlay opens on our page; otherwise the basket stays open with the button ready
 function gumOpen(a){ let n = 0; const t = setInterval(() => { n++; if (gumReady) { clearInterval(t); setTimeout(() => a.click(), 400); } else if (n > 20) clearInterval(t); }, 250); }
 function gumFill(){
@@ -1200,9 +1200,10 @@ function gumFill(){
   gc.hidden = !(ok && paid.length === 1); ways.hidden = !ok;
   if (ok && paid.length === 1) { gc.href = urls[0]; gc.dataset.id = paid[0]; }
   list.hidden = !(ok && paid.length > 1);
-  list.innerHTML = ok && paid.length > 1 ? '<p>Quick checkout, one tap per item:</p>' + paid.map((id, i) => `<a class="gumroad-button" href="${urls[i]}" target="_blank" rel="noopener" data-gumroad-overlay-checkout="true" data-id="${id}">${PRODUCTS[id].name}<span>$${PRODUCTS[id].price}</span></a>`).join('') : '';
+  list.innerHTML = ok && paid.length > 1 ? '<p>Quick checkout, one tap per item:</p>' + paid.map((id, i) => `<a href="${urls[i]}" target="_blank" rel="noopener" data-gumroad-overlay-checkout="true" data-id="${id}">${PRODUCTS[id].name}<span>$${PRODUCTS[id].price}</span></a>`).join('') : '';
   const life = cart.includes('lifetime');   // Moonbase can't sell the $99 Lifetime Pass
   mb.hidden = life && !!ok; if (note) note.hidden = mb.hidden;
+  if (ok) gumLoad();
 }
 document.getElementById('gumco')?.addEventListener('click', e => { try { window.pfbEvent && pfbEvent('gumroad-' + (e.currentTarget.dataset.id || 'go')); } catch (x) {} coMark(true); });
 document.getElementById('gumList')?.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; try { window.pfbEvent && pfbEvent('gumroad-' + a.dataset.id); } catch (x) {} coMark(true); });
@@ -1233,13 +1234,13 @@ document.getElementById('checkout').addEventListener('click', async () => {
     const fruit = cc >= 0 && window.pfbCatch ? pfbCatch.code : '';
     // creator code (?code=NAME29, config.js pfbCode): goes on the Full Fridge line (else the first line) as a direct purchase, like a caught fruit
     const creator = !fruit && window.pfbCode ? pfbCode() : '', cIdx = Math.max(0, merged.findIndex(x => x.i.bundle_id && !x.i.variation_id || x.i.variation_id === (CONFIG.variations || {}).fridge));
-    if (fruit || creator) { lastOrder = merged.map(x => { const {coupon_code, ...i} = x.i; return i; }); const k = fruit ? 0 : cIdx; lastOrder[k] = {...lastOrder[k], coupon_code: fruit || creator}; retries = 0; closeCart(); sfx.ding(); coMark(true); await Moonbase.purchase(lastOrder); fine.textContent = 'Secure checkout, freshly laid. Prices in USD, tax added at checkout.'; btn.disabled = false; return; }
+    if (fruit || creator) { lastOrder = merged.map(x => { const {coupon_code, ...i} = x.i; return i; }); const k = fruit ? 0 : cIdx; lastOrder[k] = {...lastOrder[k], coupon_code: fruit || creator}; retries = 0; closeCart(); sfx.ding(); coMark(true); await Moonbase.purchase(lastOrder); fine.textContent = 'Secure checkout, freshly laid. Prices in US dollars; quick checkout may show them in your local currency.'; btn.disabled = false; return; }
     mbFreshCart();
     for (const x of merged) { const {coupon_code, ...i} = x.i; await Moonbase.add_to_cart({...i, show_cart: false}); }
     lastOrder = null; closeCart(); sfx.ding(); mbSync = true; coMark(true);
     if (pfbGo) { pfbGo = false; const t0 = coStarted; try { Moonbase.checkout(); } catch (e) { Moonbase.view_cart(); } setTimeout(() => { if (coStarted === t0) { try { Moonbase.view_cart(); } catch (e) {} } }, 2500); }
     else Moonbase.view_cart();
-    fine.textContent = 'Secure checkout, freshly laid. Prices in USD, tax added at checkout.';
+    fine.textContent = 'Secure checkout, freshly laid. Prices in US dollars; quick checkout may show them in your local currency.';
   } catch (e) { if (e.message === 'club') { fine.textContent = 'The Breakfast Club is still setting the table. Take it out of the basket for now, or email us.'; btn.disabled = false; return; }
     fine.innerHTML = `Oops, we dropped the tray. Please email <b>${CONFIG.supportEmail}</b> and the Chef will plate it up by hand.`; }
   btn.disabled = false;
