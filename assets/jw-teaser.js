@@ -6,12 +6,13 @@
   const t = Date.now(), pv = /[?&]jw=preview/.test(location.search);
   if (!pv && (t < Date.parse('2026-12-02T00:00:00Z') || t >= Date.parse('2026-12-15T00:00:00Z'))) return;
   const css = document.createElement('style');
-  css.textContent = `.jwt{display:flex;gap:14px;align-items:center;margin:16px auto;max-width:620px;padding:12px;border-radius:20px;background:#2b1d16;color:#f6ead4;text-align:left;font-family:Manrope,system-ui,sans-serif}
-.jwt picture{flex:none}.jwt img{display:block;width:150px;height:105px;object-fit:cover;border-radius:14px}
-@media (max-width:420px){.jwt{flex-direction:column;align-items:stretch}.jwt img{width:100%;height:auto}}
-.jwt .k{display:block;font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f7c96b}
-.jwt b{display:block;font:800 22px/1.15 Fraunces,Georgia,serif;margin:3px 0 4px}
-.jwt p{margin:0;font-size:14px;line-height:1.4;opacity:.9}.jwt small{display:block;margin-top:6px;font-size:12px;opacity:.75}`;
+  css.textContent = `.jwt{display:flex;gap:18px;align-items:stretch;margin:16px auto;max-width:620px;padding:14px;border-radius:22px;background:#2b1d16;color:#f6ead4;text-align:left;font-family:Manrope,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.jwt picture{flex:0 0 42%;display:block}.jwt img{display:block;width:100%;height:100%;min-height:130px;object-fit:cover;border-radius:14px}
+.jwt>div{display:flex;flex-direction:column;justify-content:center;padding:4px 6px 4px 0}
+@media (max-width:480px){.jwt{flex-direction:column}.jwt picture{flex-basis:auto}.jwt img{height:auto;aspect-ratio:10/7}.jwt>div{padding:2px 4px 4px}}
+.jwt .k{display:block;font:800 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f7c96b}
+.jwt b{display:block;font:800 26px/1.1 Fraunces,Georgia,serif;margin:6px 0 6px}
+.jwt p{margin:0;font-size:15px;line-height:1.45;opacity:.92}.jwt small{display:block;margin-top:10px;font-size:12.5px;line-height:1.4;opacity:.7}`;
   document.head.appendChild(css);
   boxes.forEach(b => { b.className = 'jwt';
     b.innerHTML = `<picture><source srcset="/assets/launch/jelly-wobble-480.webp" type="image/webp"><img src="/assets/launch/jelly-wobble-480.jpg" alt="The Jelly Wobble plugin window: a needle-felt jelly on a dessert board" width="480" height="336" loading="lazy"></picture>
