@@ -121,10 +121,10 @@ document.addEventListener('click', e => { try { const l = e.target.closest && e.
 // Preview any time with ?flash=preview (shows a pretend 72h countdown).
 // One-time BF reminder box (assets/remind.js, tactic 16): true once Newsletter's Remind.gs is deployed (action 'remind').
 window.CONFIG.bfRemind = false;
-window.CONFIG.fridgeFlash = { price: 29, until: '2026-12-01T23:59:00Z' };   // Moonbase promo started 2026-11-14T12:52Z; extended to 1 Dec 23:59 UTC (Sarthak 16 Nov, store confirmed)
+window.CONFIG.fridgeFlash = { off: true, price: 29, until: '2026-12-01T23:59:00Z' };   // ENDED 1 Dec 23:59Z, switched off 2 Dec (Autopilot). Kept for history.   // Moonbase promo started 2026-11-14T12:52Z; extended to 1 Dec 23:59 UTC (Sarthak 16 Nov, store confirmed)
 window.pfbFlash = () => { try { const f = window.CONFIG.fridgeFlash || {}, pv = new URLSearchParams(location.search).get('flash') === 'preview';
   const end = pv ? (window.__pfbFlashPv = window.__pfbFlashPv || Date.now() + 72 * 3600e3) : Date.parse(f.until || '');
-  return end && Date.now() < end && f.price ? {price: f.price, end} : null; } catch (e) { return null; } };
+  return !f.off && end && Date.now() < end && f.price ? {price: f.price, end} : null; } catch (e) { return null; } };
 // Creator codes (tactic 17, 25 Nov): ?code=NAME29 or ?src=NAME29 is kept in localStorage (14 days) and rides on the checkout as the coupon,
 // so the creator gets credit without the buyer typing it. Only codes matching CREATOR_CODE pass; other src tags (fb-deal-a etc.) never do.
 window.CONFIG.creatorCode = /^[A-Z][A-Z0-9]{1,19}29$/;
