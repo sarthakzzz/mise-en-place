@@ -24,7 +24,7 @@
     get code(){ const h = held(); return h ? h.code : ''; },
     used(){ put({used: Date.now()}); },
     note(cart){ const h = held(); if (!h) return ''; const r = REWARDS[h.reward], on = cart.findIndex(r.fits) >= 0;
-      return `<div class="catch-note">🍊 Your caught code <b>${h.code}</b>: ${r.line}. ${on ? 'It is applied at checkout.' : 'Add it to your basket to use it.'}</div>`; }
+      return `<div class="catch-note">🍊 Your caught code <b>${h.code}</b>: ${r.line}. ${on ? 'Use <b>Moonbase checkout</b> and it is applied for you.' : 'Add it to your basket and use Moonbase checkout.'}</div>`; }
   };
   if (!test && held() && Date.now() - (get().caught || 0) < (C.everyDays || 7) * DAY) return;   // already caught this week
 
@@ -35,8 +35,10 @@
   let armed = false;
   // appears straight away (Sarthak 10 Nov): about a second after the page opens
   const arm = () => { if (armed) return; armed = true; put({seen: Date.now()}); setTimeout(pass, 900); };
-  if (document.readyState === 'complete') arm(); else addEventListener('load', arm, {once: true});
-  setTimeout(arm, 2500);   // slow connections: don't wait for every picture
+  // phones (Autopilot 4 Dec): wait until the visitor has scrolled past the first screen, so it never covers the buy button
+  if (innerWidth < 760 && !test) { const f = () => { if (scrollY > innerHeight * 1.1) { removeEventListener('scroll', f); arm(); } }; addEventListener('scroll', f, {passive: true}); }
+  else { if (document.readyState === 'complete') arm(); else addEventListener('load', arm, {once: true});
+    setTimeout(arm, 2500); }   // slow connections: don't wait for every picture
 
   /* ---- styles (only injected when the fruit is due) ---- */
   const css = document.createElement('style');

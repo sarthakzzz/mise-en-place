@@ -84,7 +84,7 @@ window.CONFIG = {
   maitredDiscount: { on: true },   // Maître D' 10% code from the Apps Script 'maitred' action (live 10 Nov)
   // Follow us, get 10% off (home page, above the footer). Honour system; hands out the visitor's one Maître D' code.
   followOffer: { on: true, profiles: [['Instagram', 'https://www.instagram.com/pluginsforbreakfast'], ['TikTok', 'https://www.tiktok.com/@pluginsforbreakfast'], ['YouTube', 'https://www.youtube.com/@pluginsforbreakfast'], ['X', 'https://x.com/PFBAudio'], ['Threads', 'https://www.threads.com/@pluginsforbreakfast'], ['Pinterest', 'https://www.pinterest.com/pluginsforbreakfast']] },
-  catchFruit: { on: true, everyDays: 7, passes: 3, gapSeconds: 30, label: 'Catch me for 50% off!' },
+  catchFruit: { on: true, everyDays: 7, passes: 3, gapSeconds: 30, label: 'Catch me for a treat!' },   // 4 Dec: no fixed % in the label (the reward is random, and codes work on Moonbase checkout only)
   // Free Butter Spread downloads: each zip holds the installer plus a READ ME FIRST for the security warning
   butterSpread: {
     mac: 'https://github.com/sarthakzzz/butter-spread/releases/download/v1.0.0/Butter-Spread-1.0.0-mac.zip',
