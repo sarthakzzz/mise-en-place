@@ -1021,7 +1021,8 @@ const PRODUCTS = {
   lifetime: {name:'Lifetime Pass', sub:'All 16 plugins + every future release · yours forever', price:250, food:'fridge', plan:true, pass:'forever'}
 };
 // New launches (assets/new.js from make_launch_pages.py): a launched plugin joins the basket with its Moonbase id
-for (const x of ((window.PFB_NEW || {}).slots || [])) if (x.stage === 'launch' && x.id && x.mb && !PRODUCTS[x.id]) { PRODUCTS[x.id] = {name: x.name, sub: x.sub, price: 29, food: x.food || 'candy'}; (CONFIG.products = CONFIG.products || {})[x.id] = x.mb; (CONFIG.variations = CONFIG.variations || {})[x.id] = x.variation || 'regular'; }
+const GUMP = (CONFIG.gumroad || {}).products;
+for (const x of ((window.PFB_NEW || {}).slots || [])) if (x.stage === 'launch' && x.id && (x.mb || x.gum) && !PRODUCTS[x.id]) { PRODUCTS[x.id] = {name: x.name, sub: x.sub, price: 29, food: x.food || 'candy', gumOnly: !x.mb}; if (x.gum && GUMP) GUMP[x.id] = x.gum; (CONFIG.products = CONFIG.products || {})[x.id] = x.mb; (CONFIG.variations = CONFIG.variations || {})[x.id] = x.variation || 'regular'; }
 for (const [k, p] of Object.entries(PRODUCTS)) p.mb = (CONFIG.products || {})[k];
 const BF_BONUS = typeof CONFIG.bfBonus === 'string' && CONFIG.bfBonus && Date.now() < Date.parse(CONFIG.bfBonusUntil || '2100-01-01') ? CONFIG.bfBonus.replace(/[<>&]/g, '') : '';
 // Price steps: prices rise every 100 licences sold (counts in sold.js); ?sold=N previews a count
@@ -1212,7 +1213,7 @@ function gumFill(){
   if (ok && paid.length === 1) { gc.href = urls[0]; gc.dataset.id = paid[0]; }
   list.hidden = !(ok && paid.length > 1);
   list.innerHTML = ok && paid.length > 1 ? '<p>Quick checkout, one tap per item:</p>' + paid.map((id, i) => `<a href="${urls[i]}" target="_blank" rel="noopener" data-gumroad-overlay-checkout="true" data-id="${id}">${PRODUCTS[id].name}<span>$${PRODUCTS[id].price}</span></a>`).join('') : '';
-  const life = cart.includes('lifetime');   // Moonbase can't sell the $99 Lifetime Pass
+  const life = cart.some(id => id === 'lifetime' || (PRODUCTS[id] || {}).gumOnly);   // Moonbase can't sell these (Lifetime $99, Gumroad-only new plugins)
   mb.hidden = life && !!ok; if (note) note.hidden = mb.hidden;
   if (ok) gumLoad();
 }
