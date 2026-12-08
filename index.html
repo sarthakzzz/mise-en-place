@@ -1182,7 +1182,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 { const id = new URLSearchParams(location.search).get('add'); if (id && PRODUCTS[id]) addEventListener('load', () => { try { storeUsed = true; window.pfbEvent && pfbEvent('url-add-' + id); } catch (e) {} const b = document.querySelector(`[data-add="${id}"]`) || document.getElementById('basketBtn'); if (!cart.includes(id)) add(id, b); const go = new URLSearchParams(location.search).has('go'); setTimeout(() => { try { go ? pfbGoCheckout() : openCart(); } catch (e) {} }, 900); history.replaceState(null, '', location.pathname + location.hash); }); }
 // one click to pay: open the basket, then press Checkout as soon as the Moonbase checkout is ready (up to ~12 s; otherwise the basket stays open)
 let pfbGo = false, coStarted = 0;
-function pfbGoCheckout(){ openCart(); const gc = document.getElementById('gumco'); if (gc && !gc.hidden && !(window.pfbCode && pfbCode())) { gumOpen(gc); return; } let n = 0; const t = setInterval(() => { n++; if (window.Moonbase && mbReady) { clearInterval(t); pfbGo = true; document.getElementById('checkout').click(); } else if (n > 48) { clearInterval(t); document.getElementById('fine').textContent = 'The checkout is taking its time. Tap Checkout to try again.'; try { pfbEvent('checkout-notready'); } catch (e) {} } }, 250); }
+function pfbGoCheckout(){ openCart(); const gc = document.getElementById('gumco'); if (gc && !gc.hidden && (CONFIG.moonbaseCheckout === false || !(window.pfbCode && pfbCode()))) { gumOpen(gc); return; } let n = 0; const t = setInterval(() => { n++; if (window.Moonbase && mbReady) { clearInterval(t); pfbGo = true; document.getElementById('checkout').click(); } else if (n > 48) { clearInterval(t); document.getElementById('fine').textContent = 'The checkout is taking its time. Tap Checkout to try again.'; try { pfbEvent('checkout-notready'); } catch (e) {} } }, 250); }
 // checkout rescue (24 Nov): remember that a checkout was started, so coming back without paying shows the saved basket again
 const coMark = on => { try { on ? sessionStorage.setItem('pfb-co', '1') : sessionStorage.removeItem('pfb-co'); } catch (e) {} };
 function stillHungry(){ coMark(false); if (!cart.length) return; openCart(); document.getElementById('fine').textContent = cart.includes('fridge') ? 'Still hungry? Your Full Fridge is saved right here.' : 'Still hungry? Your basket is saved right here.'; try { pfbEvent('checkout-back'); } catch (e) {} }
@@ -1214,7 +1214,7 @@ function gumFill(){
   list.hidden = !(ok && paid.length > 1);
   list.innerHTML = ok && paid.length > 1 ? '<p>Quick checkout, one tap per item:</p>' + paid.map((id, i) => `<a href="${urls[i]}" target="_blank" rel="noopener" data-gumroad-overlay-checkout="true" data-id="${id}">${PRODUCTS[id].name}<span>$${PRODUCTS[id].price}</span></a>`).join('') : '';
   const life = cart.some(id => id === 'lifetime' || (PRODUCTS[id] || {}).gumOnly);   // Moonbase can't sell these (Lifetime $49, Gumroad-only new plugins)
-  mb.hidden = life && !!ok; if (note) note.hidden = mb.hidden;
+  mb.hidden = (life || CONFIG.moonbaseCheckout === false) && !!ok; if (note) note.hidden = mb.hidden;   // moonbaseCheckout false: Gumroad only for paid items (8 Dec price reset)
   if (ok) gumLoad();
 }
 { const hb = document.getElementById('heroBuy'); if (hb && GUM) { let src = new URLSearchParams(location.search).get('src') || ''; try { src = src || sessionStorage.getItem('pfb-src') || ''; } catch (e) {}

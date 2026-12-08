@@ -59,7 +59,8 @@ window.CONFIG = {
   gumroad: { base: 'https://breakfastplugins.gumroad.com/l/', query: '?wanted=true&src=site', products: { fridge: 'full-fridge', lifetime: 'lifetime',
     oc: 'orange-crusher', pc: 'popping-candy', ss: 'spice-shelf-eq', ps: 'popcorn-sandwich-compressor', sd: 'spaghetti-delay', ff: 'food-fight', bo: 'bread-oven-reverb',
     ct: 'cherry-on-the-top-mastering', gp: 'ghost-pepper-clipper', hp: 'hot-o-pan', gg: 'gummy-gate', mc: 'milkshake-chorus', bt: 'burnt-toast-tape-machine', nf: 'noodle-filter', mg: 'muesli-granular', sa: 'titfkz' } },
-  flatPrices: { plugin: 9, fridge: 29, lifetime: 49 },   // PRICE RESET 8 Dec (Sarthak "Do whatever you need to change prices"): was 19 / 50 / 99
+  flatPrices: { plugin: 9, fridge: 29, lifetime: 49 },
+  moonbaseCheckout: false,                     // Moonbase still has the old prices: paid baskets check out on Gumroad only. Free Butter Spread still uses Moonbase.   // PRICE RESET 8 Dec (Sarthak "Do whatever you need to change prices"): was 19 / 50 / 99
   basketDeal: false,                          // hides the 2/3/4+ plugins 10/15/20% basket discount line; true shows it again
   clubPrice: 90,                              // Breakfast Club price (a promotion, renewals also $90; shown as $150 struck through)
   clubVariation: 'breakfast-club',            // Breakfast Club: the yearly ($150) price's variation ID on the full-fridge bundle
