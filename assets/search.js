@@ -29,7 +29,7 @@
     P.push([x.id, x.name, x.kind, x.slug, x.thumb || x.slug, [CATK[x.cat] || 'fx'], x.line, (x.kind + ' ' + x.name + ' new').toLowerCase()]); }); CATS[0][1] = 'All ' + P.length; document.querySelectorAll('.sx-cats [data-k="all"]').forEach(b => b.textContent = CATS[0][1]); };
   if (window.PFB_NEW) addNew(); else { const sc = document.createElement('script'); sc.src = '/assets/new.js'; sc.onload = addNew; document.head.appendChild(sc); }
   const home = !!document.querySelector('section.plug[data-id="oc"]');
-  const price = id => { if (id === 'bs') return 'Free'; try { const L = (window.CONFIG || {}).ladders, S = window.SOLD || {}; if (L) { const k = (CONFIG.products || {})[id] || id, i = Math.max(0, Math.min(+((S.steps || {})[k]) || 0, L.plugin.length - 1)); return '$' + L.plugin[i]; } } catch (e) {} return '$19'; };
+  const price = id => { if (id === 'bs') return 'Free'; try { const L = (window.CONFIG || {}).ladders, S = window.SOLD || {}; if (L) { const k = (CONFIG.products || {})[id] || id, i = Math.max(0, Math.min(+((S.steps || {})[k]) || 0, L.plugin.length - 1)); return '$' + L.plugin[i]; } } catch (e) {} return '$9'; };
   const css = document.createElement('style');
   css.textContent = `.sx-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:6px 10px;border-radius:999px}
 .sx-btn svg{width:17px;height:17px}.sx-btn:hover{background:rgba(127,127,127,.15)}

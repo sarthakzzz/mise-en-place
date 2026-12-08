@@ -51,15 +51,15 @@ window.CONFIG = {
   bfBonus: 'Bonus: grab the Full Fridge by 1 Dec and our 17th plugin, Jelly Wobble, lands in your account free on 15 Dec.',  // Sarthak said yes 14 Nov
   bfBonusUntil: '2026-12-01T23:59:00Z',  // hidden everywhere from this moment
   ladders: { every: 100, plugin: [19, 21, 23, 25, 27, 29], monthly: [7, 7.5, 8, 8.5, 9, 10], fridge: [50, 60, 70, 80, 90, 100], club: [75, 90, 105, 120, 135, 150], lifetime: [150, 170, 190, 210, 230, 250] },
-  // THREE PLANS (Sarthak 2 Dec): only singles $19, Full Fridge $50 and Lifetime $99 on the site, one fixed price each, nothing crossed out.
+  // THREE PLANS (Sarthak 2 Dec): only singles $9, Full Fridge $29 and Lifetime $49 on the site, one fixed price each, nothing crossed out.
   // The rest is hidden, not deleted: set club / monthly to true to bring them back; drop flatPrices to restore the "rising as we sell" ladder.
   plans: { club: false, monthly: false },   // lifetimeBuy: false shows 'Opening soon' on the Lifetime button instead of selling it
   // GUMROAD (2 Dec, Autopilot): main checkout, overlay on our page, card / Apple Pay / Google Pay / PayPal, no address. Moonbase stays as the second option and for trials.
-  // Lifetime ($99) sells only on Gumroad: Moonbase still has the old lifetime price, so the Moonbase button hides when Lifetime is in the basket.
+  // Lifetime ($49) sells only on Gumroad: Moonbase still has the old lifetime price, so the Moonbase button hides when Lifetime is in the basket.
   gumroad: { base: 'https://breakfastplugins.gumroad.com/l/', query: '?wanted=true&src=site', products: { fridge: 'full-fridge', lifetime: 'lifetime',
     oc: 'orange-crusher', pc: 'popping-candy', ss: 'spice-shelf-eq', ps: 'popcorn-sandwich-compressor', sd: 'spaghetti-delay', ff: 'food-fight', bo: 'bread-oven-reverb',
     ct: 'cherry-on-the-top-mastering', gp: 'ghost-pepper-clipper', hp: 'hot-o-pan', gg: 'gummy-gate', mc: 'milkshake-chorus', bt: 'burnt-toast-tape-machine', nf: 'noodle-filter', mg: 'muesli-granular', sa: 'titfkz' } },
-  flatPrices: { plugin: 19, fridge: 50, lifetime: 99 },
+  flatPrices: { plugin: 9, fridge: 29, lifetime: 49 },   // PRICE RESET 8 Dec (Sarthak "Do whatever you need to change prices"): was 19 / 50 / 99
   basketDeal: false,                          // hides the 2/3/4+ plugins 10/15/20% basket discount line; true shows it again
   clubPrice: 90,                              // Breakfast Club price (a promotion, renewals also $90; shown as $150 struck through)
   clubVariation: 'breakfast-club',            // Breakfast Club: the yearly ($150) price's variation ID on the full-fridge bundle
@@ -129,7 +129,7 @@ window.pfbCreditsFill = () => { const l = window.pfbCredits(); document.querySel
 document.addEventListener('click', e => { try { const l = e.target.closest && e.target.closest('a[href*="?add="]'); if (!l || !window.pfbEvent) return; const id = (l.getAttribute('href').match(/add=([a-z]+)/) || [])[1] || '';
   pfbEvent('cta-' + (l.dataset.ev || (location.pathname.split('/').filter(Boolean)[0] || 'home')) + '-' + id); } catch (x) {} }, true);
 // Full Fridge launch deal, $29 (Sarthak OK 14 Nov, extended to 1 Dec on 16 Nov): set until to the exact UTC end time the store uses; '' keeps it off.
-// While on: Full Fridge shows $price (was $50, the real one-off store price) on home, basket and /black-friday/, and the strip becomes a countdown to /?add=fridge#order.
+// While on: Full Fridge shows $price (was $29, the real one-off store price) on home, basket and /black-friday/, and the strip becomes a countdown to /?add=fridge#order.
 // Preview any time with ?flash=preview (shows a pretend 72h countdown).
 // One-time BF reminder box (assets/remind.js, tactic 16): true once Newsletter's Remind.gs is deployed (action 'remind').
 window.CONFIG.bfRemind = false;
@@ -151,9 +151,9 @@ window.pfbCode = () => { try { const o = JSON.parse(localStorage.getItem('pfb-co
     a.style.cssText = 'display:block;position:relative;z-index:60;background:#2b1d16;color:#f7c96b;text-align:center;font:800 14px/1.35 Manrope,system-ui,sans-serif;padding:9px 16px;text-decoration:none';
     if (F) { a.href = '/?add=fridge&go=1#order'; a.dataset.ev = 'strip';
       const tick = () => { let s = Math.max(0, Math.floor((F.end - Date.now()) / 1000)); if (!s) { a.hidden = true; return; } const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, day = new Date(F.end).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-        a.innerHTML = `Launch deal: the whole fridge, all 16 plugins, <s style="opacity:.6">$50</s> $${F.price} till ${day}. <span style="font-variant-numeric:tabular-nums;opacity:.85">${d ? d + 'd ' : ''}${h}h ${String(m).padStart(2, '0')}m${d ? '' : ' ' + String(x).padStart(2, '0') + 's'} left</span> →${window.pfbCode && pfbCode() ? `<small style="display:block;font-weight:800;font-size:12px;color:#fff">Code ${pfbCode()} applied ✓</small>` : ''}${window.pfbCredits && pfbCredits() ? `<small style="display:block;font-weight:600;opacity:.8;font-size:12px">First 25 buyers get their name in Jelly Wobble's credits · ${pfbCredits()} left</small>` : ''}`; };
+        a.innerHTML = `Launch deal: the whole fridge, all 16 plugins, <s style="opacity:.6">$29</s> $${F.price} till ${day}. <span style="font-variant-numeric:tabular-nums;opacity:.85">${d ? d + 'd ' : ''}${h}h ${String(m).padStart(2, '0')}m${d ? '' : ' ' + String(x).padStart(2, '0') + 's'} left</span> →${window.pfbCode && pfbCode() ? `<small style="display:block;font-weight:800;font-size:12px;color:#fff">Code ${pfbCode()} applied ✓</small>` : ''}${window.pfbCredits && pfbCredits() ? `<small style="display:block;font-weight:600;opacity:.8;font-size:12px">First 25 buyers get their name in Jelly Wobble's credits · ${pfbCredits()} left</small>` : ''}`; };
       tick(); setInterval(tick, 1000);
-    } else { if (location.pathname.startsWith('/black-friday')) return; a.href = '/black-friday/'; a.textContent = 'Black Friday: all 16 plugins for $50, plugin #17 on us. Until 1 Dec →'; }
+    } else { if (location.pathname.startsWith('/black-friday')) return; a.href = '/black-friday/'; a.textContent = 'Black Friday: all 16 plugins for $29, plugin #17 on us. Until 1 Dec →'; }
     const top = document.querySelector('header.top'); if (top) { a.style.position = 'relative'; a.style.zIndex = '1'; top.prepend(a); } else document.body.prepend(a); };
   document.body ? go() : addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
