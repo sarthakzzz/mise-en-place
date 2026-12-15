@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All 16 Plugins in One Bundle, $50: Full Fridge (VST3, AU, AAX) · Plugins for Breakfast</title>
-<meta name="description" content="The Full Fridge plugin bundle: all 16 Plugins for Breakfast audio plugins for $50, yours forever. Plugin #17, Jelly Wobble, lands 15 December. Single plugins from $19. VST3, AU and AAX, 3-day free trial.">
+<meta name="description" content="The Full Fridge plugin bundle: all 16 Plugins for Breakfast audio plugins for $50, yours forever. Single plugins from $19. VST3, AU and AAX, 3-day free trial.">
 <meta name="keywords" content="black friday plugin deals, black friday plugin deals 2026, plugin bundle $50, cheap plugin bundle, black friday VST deals, black friday plugin bundle, audio plugin sale, mixing plugin bundle, VST3, AU, AAX">
 <link rel="canonical" href="https://pluginsforbreakfast.com/black-friday/">
 <meta property="og:title" content="Full Fridge: all 16 plugins for $50">
-<meta property="og:description" content="All 16 plugins for $50, yours forever. Plugin #17, Jelly Wobble, lands 15 December. We make delicious plugins.">
+<meta property="og:description" content="All 16 plugins for $50, yours forever. We make delicious plugins.">
 <meta property="og:url" content="https://pluginsforbreakfast.com/black-friday/">
 <meta property="og:image" content="https://pluginsforbreakfast.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -91,8 +91,8 @@ h1{margin-top:6px}
 <p class="kicker" id="kick">Black Friday is over · thanks for pulling up a chair</p>
 <h1>The whole fridge is still open</h1>
 <p class="lead">All 16 of our plugins for <span data-fp>$50</span>, yours forever.</p>
-<div class="bigbuy"><div data-demo></div><a class="mega" href="/?add=fridge&go=1#order" data-ev="bf-top">Get all 16 for <span data-fp>$50</span></a><div data-remind="bf"></div><p class="proof2">Works in Logic, Ableton, FL Studio, Pro Tools, and <a href="https://www.veena.studio/" target="_blank" rel="noopener">veena</a> in your browser · instant download · 3-day free trial first</p><p class="value"><b>16 plugins</b> · <b><span data-fp>$50</span></b> · just <b data-each>$3.13</b> each</p><div data-proof></div><div data-jwteaser></div>
-<p class="cdl" id="cdl">Black Friday has been cleared away. Launch prices are still on the table while they last, but plugin #17 is no longer on the house.</p>
+<div class="bigbuy"><div data-demo></div><a class="mega" href="/?add=fridge&go=1#order" data-ev="bf-top">Get all 16 for <span data-fp>$50</span></a><div data-remind="bf"></div><p class="proof2">Works in Logic, Ableton, FL Studio, Pro Tools, and <a href="https://www.veena.studio/" target="_blank" rel="noopener">veena</a> in your browser · instant download · 3-day free trial first</p><p class="value"><b>16 plugins</b> · <b><span data-fp>$50</span></b> · just <b data-each>$3.13</b> each</p><div data-proof></div>
+<p class="cdl" id="cdl">Black Friday has been cleared away. Launch prices are still on the table while they last.</p>
 <div class="cd" id="cd" aria-live="off" hidden><div><b id="cdD">-</b><span>days</span></div><div><b id="cdH">-</b><span>hours</span></div><div><b id="cdM">-</b><span>mins</span></div><div><b id="cdS">-</b><span>secs</span></div></div>
 <p class="credits" data-credits hidden></p><p class="small">One click puts the Full Fridge in your basket and opens the secure checkout.</p><p class="small">Quick checkout: card, Apple Pay, Google Pay or PayPal. Done in about a minute.</p></div>
 <section class="hear" id="hear"><div class="hear-top"><button class="hear-play" id="hearPlay" type="button" aria-label="Play Orange Crusher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div><b>Hear it in 15 seconds</b><small id="hearNow">Orange Crusher · every control swept from low to high</small></div></div><div class="hear-chips"><button type="button" data-hear="oc" data-name="Orange Crusher" aria-pressed="true">Orange Crusher</button><button type="button" data-hear="popcorn-sandwich" data-name="Popcorn Sandwich">Popcorn Sandwich</button><button type="button" data-hear="bread-oven" data-name="Bread Oven Reverb">Bread Oven Reverb</button><button type="button" data-hear="spaghetti-delay" data-name="Spaghetti Delay">Spaghetti Delay</button><button type="button" data-hear="burnt-toast" data-name="Burnt Toast Tape">Burnt Toast Tape</button><button type="button" data-hear="spice-shelf" data-name="Spice Shelf EQ">Spice Shelf EQ</button><button type="button" data-hear="ghost-pepper-clipper" data-name="Ghost Pepper">Ghost Pepper</button><button type="button" data-hear="milkshake-chorus" data-name="Milkshake Chorus">Milkshake Chorus</button><button type="button" data-hear="noodle-filter" data-name="Noodle Filter">Noodle Filter</button><button type="button" data-hear="popping-candy" data-name="Popping Candy">Popping Candy</button><button type="button" data-hear="food-fight" data-name="Food Fight">Food Fight</button><button type="button" data-hear="muesli-granular" data-name="Muesli Granular">Muesli Granular</button><button type="button" data-hear="gummy-gate" data-name="Gummy Gate">Gummy Gate</button><button type="button" data-hear="hot-o-pan" data-name="Hot-o-Pan">Hot-o-Pan</button><button type="button" data-hear="chefs-kiss" data-name="Cherry on the Top">Cherry on the Top</button><button type="button" data-hear="butter-spread" data-name="Butter Spread">Butter Spread</button></div><audio id="hearAudio" preload="none"></audio></section>
@@ -175,13 +175,13 @@ h1{margin-top:6px}
   const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
   const tick = () => { const now = q === 'open' ? START + 1 : q === 'closed' ? END + 1 : Date.now();
     let to = now < START ? START : END;
-    if (now > END) { $('cdl').textContent = 'Black Friday has been cleared away. Launch prices are still on the table while they last, but plugin #17 is no longer on the house.'; $('cd').hidden = true; return; }
+    if (now > END) { $('cdl').textContent = 'Black Friday has been cleared away. Launch prices are still on the table while they last.'; $('cd').hidden = true; return; }
     $('cdl').textContent = now < START ? 'The feast starts in' : 'Black Friday ends in';
     let s = Math.max(0, Math.floor((to - now) / 1000)); $('cdD').textContent = Math.floor(s / 86400); s %= 86400; $('cdH').textContent = pad(Math.floor(s / 3600)); s %= 3600; $('cdM').textContent = pad(Math.floor(s / 60)); $('cdS').textContent = pad(s % 60); };
   tick(); setInterval(tick, 1000);
 })();
 </script>
-<script src="/assets/demo.js?v=20261123" defer></script><script src="/assets/remind.js?v=20261125" defer></script><script src="/assets/proof.js?v=20261202" defer></script><script src="/assets/jw-teaser.js?v=20261205b" defer></script><script src="/assets/listjoin.js" defer></script><script src="/assets/maitred.js?v=20261202" defer></script>
+<script src="/assets/demo.js?v=20261123" defer></script><script src="/assets/remind.js?v=20261125" defer></script><script src="/assets/proof.js?v=20261202" defer></script><script src="/assets/listjoin.js" defer></script><script src="/assets/maitred.js?v=20261202" defer></script>
 <!-- pfb-nobadge --><style>[id*="netlify" i],[class*="netlify" i],netlify-badge,netlify-drawer,iframe[src*="netlify" i],a[href*="netlify.com" i]{display:none!important}</style><script>(()=>{const k=n=>{try{const s=((n.tagName||"")+" "+(n.id||"")+" "+(typeof n.className=="string"?n.className:"")+" "+(n.src||"")+" "+(n.href||"")).toLowerCase();if(s.includes("netlify"))n.remove();}catch(e){}};const sweep=()=>document.querySelectorAll("body *").forEach(k);new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){k(n);n.querySelectorAll&&n.querySelectorAll("*").forEach(k)}}))).observe(document.documentElement,{childList:true,subtree:true});addEventListener("load",sweep);})()</script>
 <script>
 if (((window.CONFIG || {}).plans || {}).lifetimeBuy === false) { document.querySelectorAll('[data-lifebuy]').forEach(e => e.remove()); document.querySelectorAll('[data-lifesoon]').forEach(e => e.hidden = false); }
@@ -191,7 +191,7 @@ document.querySelectorAll('[data-plan]').forEach(e => { if (((window.CONFIG || {
   document.querySelectorAll('[data-after]').forEach(e => e.textContent = e.dataset.after);
   const fp = '$' + (((window.CONFIG || {}).ladders || {}).fridge || [50])[Math.min(+((window.SOLD || {}).steps || {}).fridge || 0, 5)];
   document.title = 'All 16 Plugins in One Bundle, ' + fp + ': Full Fridge (VST3, AU, AAX) · Plugins for Breakfast';
-  const m = document.querySelector('meta[name="description"]'); if (m) m.content = 'The Full Fridge plugin bundle: all 16 Plugins for Breakfast audio plugins for ' + fp + ', yours forever. Plugin #17, Jelly Wobble, lands 15 December. Single plugins from $19. VST3, AU and AAX, 3-day free trial.';
+  const m = document.querySelector('meta[name="description"]'); if (m) m.content = 'The Full Fridge plugin bundle: all 16 Plugins for Breakfast audio plugins for ' + fp + ', yours forever. Single plugins from $19. VST3, AU and AAX, 3-day free trial.';
 })();
 </script>
 </body>

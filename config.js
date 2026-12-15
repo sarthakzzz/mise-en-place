@@ -48,7 +48,7 @@ window.CONFIG = {
   // simplePricing: true switches the site over (no STEP/FRIDGE coupons, Lifetime Pass on, Yearly Pass off). Flip together with the store.
   simplePricing: true,
   // Full Fridge bonus line (black-friday page, home Full Fridge card, basket): false hides it
-  bfBonus: 'Bonus: grab the Full Fridge by 1 Dec and our 17th plugin, Jelly Wobble, lands in your account free on 15 Dec.',  // Sarthak said yes 14 Nov
+  bfBonus: '',  // Sarthak said yes 14 Nov
   bfBonusUntil: '2026-12-01T23:59:00Z',  // hidden everywhere from this moment
   ladders: { every: 100, plugin: [19, 21, 23, 25, 27, 29], monthly: [7, 7.5, 8, 8.5, 9, 10], fridge: [50, 60, 70, 80, 90, 100], club: [75, 90, 105, 120, 135, 150], lifetime: [150, 170, 190, 210, 230, 250] },
   // THREE PLANS (Sarthak 2 Dec): only singles $19, Full Fridge $50 and Lifetime $99 on the site, one fixed price each, nothing crossed out.
@@ -120,11 +120,11 @@ window.CONFIG = {
 window.pfbEvent = name => { try { if (!/pluginsforbreakfast\.com$/.test(location.hostname) || navigator.webdriver || localStorage.getItem('pfb-notrack') === '1') return;
   const ep = window.CONFIG.signupEndpoint, body = JSON.stringify({action: 'visit', path: '/event/' + String(name).slice(0, 40), ref: location.pathname.slice(0, 80), utm: (() => { try { return sessionStorage.getItem('pfb-src') || ''; } catch (e) { return ''; } })(), tz: '', lang: '', new: false, mobile: matchMedia('(max-width: 820px)').matches});
   if (ep && !(navigator.sendBeacon && navigator.sendBeacon(ep, new Blob([body], {type: 'text/plain;charset=utf-8'})))) fetch(ep, {method: 'POST', mode: 'no-cors', keepalive: true, headers: {'Content-Type': 'text/plain;charset=utf-8'}, body}); } catch (e) {} };
-// Jelly Wobble credits (autopilot tactic 12, 23 Nov): the first 25 Full Fridge buyers get their name in #17's credits. Spots left = 25 - Full Fridge sold (sold.js).
-// Hidden once 25 have sold, once the deal ends, or from 15 Dec (when #17 ships). Elements with data-credits get the line.
+// Next-plugin credits (autopilot tactic 12, 23 Nov): the first 25 Full Fridge buyers get their name in the next plugin's credits. Spots left = 25 - Full Fridge sold (sold.js).
+// Hidden once 25 have sold, once the deal ends, or from 15 Dec . Elements with data-credits get the line.
 window.pfbCredits = () => { try { if (!window.SOLD) return null; const S = window.SOLD, n = +((S.items || {}).fridge || 0) + (+((S.steps || {}).fridge || 0)) * 100, left = 25 - n;
   return left > 0 && Date.now() < Date.parse('2026-12-15T00:00:00Z') && window.pfbFlash && pfbFlash() ? left : null; } catch (e) { return null; } };
-window.pfbCreditsFill = () => { const l = window.pfbCredits(); document.querySelectorAll('[data-credits]').forEach(e => { if (l) { e.textContent = "First 25 buyers get their name in Jelly Wobble's credits · " + l + (l === 1 ? ' spot' : ' spots') + ' left'; e.hidden = false; } else e.hidden = true; }); };
+window.pfbCreditsFill = () => { const l = window.pfbCredits(); document.querySelectorAll('[data-credits]').forEach(e => { if (l) { e.textContent = "First 25 buyers get their name in our next plugin's credits · " + l + (l === 1 ? ' spot' : ' spots') + ' left'; e.hidden = false; } else e.hidden = true; }); };
 // Every link that adds something (/?add=...) logs /event/cta-<where>-<id> with the visit's source (data-ev names the spot, else the page)
 document.addEventListener('click', e => { try { const l = e.target.closest && e.target.closest('a[href*="?add="]'); if (!l || !window.pfbEvent) return; const id = (l.getAttribute('href').match(/add=([a-z]+)/) || [])[1] || '';
   pfbEvent('cta-' + (l.dataset.ev || (location.pathname.split('/').filter(Boolean)[0] || 'home')) + '-' + id); } catch (x) {} }, true);
@@ -151,9 +151,9 @@ window.pfbCode = () => { try { const o = JSON.parse(localStorage.getItem('pfb-co
     a.style.cssText = 'display:block;position:relative;z-index:60;background:#2b1d16;color:#f7c96b;text-align:center;font:800 14px/1.35 Manrope,system-ui,sans-serif;padding:9px 16px;text-decoration:none';
     if (F) { a.href = '/?add=fridge&go=1#order'; a.dataset.ev = 'strip';
       const tick = () => { let s = Math.max(0, Math.floor((F.end - Date.now()) / 1000)); if (!s) { a.hidden = true; return; } const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, day = new Date(F.end).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-        a.innerHTML = `Launch deal: the whole fridge, all 16 plugins, <s style="opacity:.6">$50</s> $${F.price} till ${day}. <span style="font-variant-numeric:tabular-nums;opacity:.85">${d ? d + 'd ' : ''}${h}h ${String(m).padStart(2, '0')}m${d ? '' : ' ' + String(x).padStart(2, '0') + 's'} left</span> →${window.pfbCode && pfbCode() ? `<small style="display:block;font-weight:800;font-size:12px;color:#fff">Code ${pfbCode()} applied ✓</small>` : ''}${window.pfbCredits && pfbCredits() ? `<small style="display:block;font-weight:600;opacity:.8;font-size:12px">First 25 buyers get their name in Jelly Wobble's credits · ${pfbCredits()} left</small>` : ''}`; };
+        a.innerHTML = `Launch deal: the whole fridge, all 16 plugins, <s style="opacity:.6">$50</s> $${F.price} till ${day}. <span style="font-variant-numeric:tabular-nums;opacity:.85">${d ? d + 'd ' : ''}${h}h ${String(m).padStart(2, '0')}m${d ? '' : ' ' + String(x).padStart(2, '0') + 's'} left</span> →${window.pfbCode && pfbCode() ? `<small style="display:block;font-weight:800;font-size:12px;color:#fff">Code ${pfbCode()} applied ✓</small>` : ''}${window.pfbCredits && pfbCredits() ? `<small style="display:block;font-weight:600;opacity:.8;font-size:12px">First 25 buyers get their name in our next plugin's credits · ${pfbCredits()} left</small>` : ''}`; };
       tick(); setInterval(tick, 1000);
-    } else { if (location.pathname.startsWith('/black-friday')) return; a.href = '/black-friday/'; a.textContent = 'Black Friday: all 16 plugins for $50, plugin #17 on us. Until 1 Dec →'; }
+    } else { if (location.pathname.startsWith('/black-friday')) return; a.href = '/black-friday/'; a.textContent = 'Black Friday: all 16 plugins for $50, Until 1 Dec →'; }
     const top = document.querySelector('header.top'); if (top) { a.style.position = 'relative'; a.style.zIndex = '1'; top.prepend(a); } else document.body.prepend(a); };
   document.body ? go() : addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
