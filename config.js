@@ -54,7 +54,7 @@ window.CONFIG = {
   // THREE PLANS (Sarthak 2 Dec): only singles $9, Full Fridge $29 and Lifetime $49 on the site, one fixed price each, nothing crossed out.
   // The rest is hidden, not deleted: set club / monthly to true to bring them back; drop flatPrices to restore the "rising as we sell" ladder.
   plans: { club: false, monthly: false },   // lifetimeBuy: false shows 'Opening soon' on the Lifetime button instead of selling it
-  // GUMROAD (2 Dec, Autopilot): main checkout, overlay on our page, card / Apple Pay / Google Pay / PayPal, no address. Moonbase stays as the second option and for trials.
+  // GUMROAD (2 Dec, Autopilot): main checkout, overlay on our page, card / Apple Pay / Google Pay, no address. Moonbase stays as the second option and for trials.
   // Lifetime ($49) sells only on Gumroad: Moonbase still has the old lifetime price, so the Moonbase button hides when Lifetime is in the basket.
   gumroad: { base: 'https://breakfastplugins.gumroad.com/l/', query: '?wanted=true&src=site', products: { fridge: 'full-fridge', lifetime: 'lifetime',
     oc: 'orange-crusher', pc: 'popping-candy', ss: 'spice-shelf-eq', ps: 'popcorn-sandwich-compressor', sd: 'spaghetti-delay', ff: 'food-fight', bo: 'bread-oven-reverb',
