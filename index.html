@@ -1203,7 +1203,10 @@ const gumUrl = id => GUM && GUM.products && GUM.products[id] ? GUM.base + GUM.pr
 let gumReady = false;
 const gumLoad = () => { if (!GUM || gumLoad.done) return; gumLoad.done = true; const sc = document.createElement('script'); sc.src = 'https://gumroad.com/js/gumroad.js'; sc.async = true; sc.onload = () => { gumReady = true; }; document.head.appendChild(sc); };
 // one-click path: wait for gumroad.js (up to ~5 s) so the overlay opens on our page; otherwise the basket stays open with the button ready
-function gumOpen(a){ let n = 0; const t = setInterval(() => { n++; if (gumReady) { clearInterval(t); setTimeout(() => a.click(), 400); } else if (n > 20) clearInterval(t); }, 250); }
+// gumroad.js is loaded only after a buy click (18 Dec): loaded earlier, it opens/preloads the checkout and Gumroad counts a checkout open for every visit.
+let gumRe = false;
+function gumOpen(a){ gumLoad(); let n = 0; const t = setInterval(() => { n++; if (gumReady) { clearInterval(t); setTimeout(() => { gumRe = true; try { a.click(); } finally { gumRe = false; } }, 400); } else if (n > 20) { clearInterval(t); window.open(a.href, '_blank', 'noopener'); } }, 250); }
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-gumroad-overlay-checkout]'); if (!a || gumReady || gumRe) return; e.preventDefault(); gumOpen(a); }, true);
 function gumFill(){
   const gc = document.getElementById('gumco'), ways = document.getElementById('gumWays'), list = document.getElementById('gumList'), mb = document.getElementById('checkout'), note = document.getElementById('mbNote');
   if (!gc) return;
@@ -1215,14 +1218,13 @@ function gumFill(){
   list.innerHTML = ok && paid.length > 1 ? '<p>Quick checkout, one tap per item:</p>' + paid.map((id, i) => `<a href="${urls[i]}" target="_blank" rel="noopener" data-gumroad-overlay-checkout="true" data-id="${id}">${PRODUCTS[id].name}<span>$${PRODUCTS[id].price}</span></a>`).join('') : '';
   const life = cart.some(id => id === 'lifetime' || (PRODUCTS[id] || {}).gumOnly);   // Moonbase can't sell these (Lifetime $49, Gumroad-only new plugins)
   mb.hidden = (life || CONFIG.moonbaseCheckout === false) && !!ok; if (note) note.hidden = mb.hidden;   // moonbaseCheckout false: Gumroad only for paid items (price reset)
-  if (ok) gumLoad();
 }
 { const hb = document.getElementById('heroBuy'); if (hb && GUM) { let src = new URLSearchParams(location.search).get('src') || ''; try { src = src || sessionStorage.getItem('pfb-src') || ''; } catch (e) {}
     hb.href = gumUrl('fridge').replace(/([?&])src=[^&]*/, '$1src=' + encodeURIComponent('site-hero' + (src ? '-' + src.replace(/[^a-z0-9_-]/gi, '').slice(0, 30) : '')));
-    hb.addEventListener('click', () => { try { window.pfbEvent && pfbEvent('buy-hero'); } catch (e) {} coMark(true); });
-    addEventListener('load', () => setTimeout(gumLoad, 1500)); } }
-document.getElementById('gumco')?.addEventListener('click', e => { try { window.pfbEvent && pfbEvent('gumroad-' + (e.currentTarget.dataset.id || 'go')); } catch (x) {} coMark(true); });
-document.getElementById('gumList')?.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; try { window.pfbEvent && pfbEvent('gumroad-' + a.dataset.id); } catch (x) {} coMark(true); });
+    hb.addEventListener('click', () => { if (gumRe) return; try { window.pfbEvent && pfbEvent('buy-hero'); } catch (e) {} coMark(true); });
+  } }
+document.getElementById('gumco')?.addEventListener('click', e => { if (gumRe) return; try { window.pfbEvent && pfbEvent('gumroad-' + (e.currentTarget.dataset.id || 'go')); } catch (x) {} coMark(true); });
+document.getElementById('gumList')?.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || gumRe) return; try { window.pfbEvent && pfbEvent('gumroad-' + a.dataset.id); } catch (x) {} coMark(true); });
 document.getElementById('checkout').addEventListener('click', async () => {
   const fine = document.getElementById('fine'), btn = document.getElementById('checkout');
   if (!window.Moonbase || !mbReady) { fine.textContent = 'The checkout is still warming up. Give it a second and try again.'; return; }
