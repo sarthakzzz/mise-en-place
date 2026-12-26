@@ -1,10 +1,10 @@
 /* Plugin search + categories (Sarthak 15 Nov: "add a search button... categorize all the plugins, categories on top").
-   A Search button in the header opens a panel: search box, category chips on top, and all 16 plugins as cards.
+   A Search button in the header opens a panel: search box, category chips on top, and all 17 plugins as cards.
    Any element with data-search-cat="<cat>" (or "all") opens the panel on that category. "/" opens it too.
    On the home page, "Add to basket" uses the page's own basket and "See it" scrolls to the plugin; elsewhere they go to /?add=<id>#order and /plugins/<slug>/. */
 (() => {
   if (window.__pfbSearch) return; window.__pfbSearch = 1;
-  const CATS = [['all', 'All 16'], ['dyn', 'Dynamics'], ['eq', 'EQ & Filter'], ['sat', 'Saturation'], ['space', 'Reverb & Delay'], ['mod', 'Modulation & Stereo'], ['fx', 'Creative FX'], ['mst', 'Mastering']];
+  const CATS = [['all', 'All 17'], ['dyn', 'Dynamics'], ['eq', 'EQ & Filter'], ['sat', 'Saturation'], ['space', 'Reverb & Delay'], ['mod', 'Modulation & Stereo'], ['fx', 'Creative FX'], ['mst', 'Mastering']];
   const P = [
     ['oc', 'Orange Crusher', 'Distortion', 'orange-crusher', 'oc', ['sat'], 'Squeeze, zest and pulp your sound from warm tape to full chaos.', 'distortion saturation drive fuzz drums bass grit warm'],
     ['ps', 'Popcorn Sandwich Compressor', 'Compressor', 'popcorn-sandwich-compressor', 'popcorn-sandwich', ['dyn'], 'Squeeze it flat or pop it open, all from one dial.', 'compressor compression dynamics punch glue drums vocals bus'],

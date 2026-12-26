@@ -22,5 +22,5 @@
     box.querySelector('small').textContent = on ? `Now: ${s[1]} (${s[2]})` : (box === active && t > 0 && !au.ended ? 'Paused · tap to carry on' : 'Tap to play · sound on');
     box.querySelector('.bar i').style.width = (box === active ? Math.min(100, t / 20.3 * 100) : 0) + '%'; }); };
   ['play', 'pause', 'timeupdate'].forEach(e => au.addEventListener(e, paint));
-  au.addEventListener('ended', () => { ev('demo-end'); paint(); boxes.forEach(b => b.querySelector('small').textContent = 'Liked it? All 16 are one tap away'); });
+  au.addEventListener('ended', () => { ev('demo-end'); paint(); boxes.forEach(b => b.querySelector('small').textContent = 'Liked it? All 17 are one tap away'); });
 })();

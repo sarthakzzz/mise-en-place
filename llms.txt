@@ -1,11 +1,11 @@
 # Plugins for Breakfast
 
-> Plugins for Breakfast makes 16 audio effect plugins for music production (VST3, AU and AAX) with playful, food-themed interfaces: each one is a needle-felt miniature kitchen with one main control. Made by Escaé Studios. We make delicious plugins.
+> Plugins for Breakfast makes 17 audio effect plugins for music production (VST3, AU and AAX) with playful, food-themed interfaces: each one is a needle-felt miniature kitchen with one main control. Made by Escaé Studios. We make delicious plugins.
 
 - Formats: AU, VST3 and AAX on Mac (macOS 11 or later, Apple silicon and Intel, Apple-notarised installers); VST3 on Windows 10 and 11 (64-bit).
 - DAWs: Logic Pro, Ableton Live, FL Studio, Pro Tools, Cubase, Studio One, Reaper, Bitwig and others that load AU, VST3 or AAX.
 - Trial: every plugin has a 3-day free trial. Butter Spread (stereo widener) comes with a free licence and is open source.
-- Buying: single plugins, or all 16 together in the Full Fridge Bundle (pay once, keep forever). Current prices are on the site.
+- Buying: single plugins, or all 17 together in the Full Fridge Bundle (pay once, keep forever). Current prices are on the site.
 - A new plugin is released every month.
 - Contact: chef@pluginsforbreakfast.com
 
@@ -41,13 +41,13 @@
 - [Plugins for Logic Pro](https://pluginsforbreakfast.com/plugins/for/logic-pro/): Audio Unit plugins for Logic Pro on Mac: EQ, compressor, reverb, delay, tape saturation, clipper, glitch and one-dial mastering. Apple-notarised installers, 3-day free trial.
 - [Plugins for Ableton Live](https://pluginsforbreakfast.com/plugins/for/ableton-live/): VST3 and AU plugins for Ableton Live on Mac and Windows: glitch, granular, filter, delay, reverb, saturation, clipper and one-dial mastering. Tested in Ableton Live, 3-day free trial.
 - [Plugins for Pro Tools](https://pluginsforbreakfast.com/plugins/for/pro-tools/): AAX plugins for Pro Tools on Mac: EQ, compressor, gate, clipper, reverb, delay, tape saturation and one-dial mastering. PACE-signed, Apple-notarised installers, 3-day free trial.
-- [An all-in-one mixing plugin bundle for $50 or less](https://pluginsforbreakfast.com/plugins/for/mixing-plugin-bundle-under-50/): One plugin bundle that covers a whole mix: EQ, compressor, gate, clipper, saturation, tape, reverb, delay, chorus, filter, auto-pan, glitch, granular and mastering. All 16 plugins for $50 or less, AU, VST3 and AAX on Mac, VST3 on Windows.
+- [An all-in-one mixing plugin bundle for $50 or less](https://pluginsforbreakfast.com/plugins/for/mixing-plugin-bundle-under-50/): One plugin bundle that covers a whole mix: EQ, compressor, gate, clipper, saturation, tape, reverb, delay, chorus, filter, auto-pan, glitch, granular and mastering. All 17 plugins for $50 or less, AU, VST3 and AAX on Mac, VST3 on Windows.
 - [Cheap and free plugins for FL Studio beginners (2026)](https://pluginsforbreakfast.com/plugins/for/fl-studio-beginners/): A beginner's guide to plugins in FL Studio: what the stock plugins already cover, which free and cheap VST3 plugins fill the gaps, how to install them, and what a full set costs. Updated for 2026.
 
 ## Key pages
 
 - [All plugins](https://pluginsforbreakfast.com/plugins/)
-- [Full Fridge Bundle: all 16 plugins](https://pluginsforbreakfast.com/plugins/full-fridge-bundle/)
+- [Full Fridge Bundle: all 17 plugins](https://pluginsforbreakfast.com/plugins/full-fridge-bundle/)
 - [Free plugins and free trials](https://pluginsforbreakfast.com/free-plugins/)
 - [Guides and tutorials](https://pluginsforbreakfast.com/guides/)
 - [Installing safely on Mac and Windows](https://pluginsforbreakfast.com/install/)
