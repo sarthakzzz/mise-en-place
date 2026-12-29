@@ -158,3 +158,31 @@ window.pfbCode = () => { try { const o = JSON.parse(localStorage.getItem('pfb-co
     const top = document.querySelector('header.top'); if (top) { a.style.position = 'relative'; a.style.zIndex = '1'; top.prepend(a); } else document.body.prepend(a); };
   document.body ? go() : addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+// CONVERSION NUDGES (29 Dec, Autopilot campaign items 2-4):
+// - India price line: Gumroad purchasing power parity is on, so Indian buyers pay less. Shown only when the browser's time zone is India.
+// - Butter Spread upsell box on /plugins/butter-spread/ and /butter-spread/ (src=bs-upsell).
+// No crossed-out prices, no countdowns.
+(() => { try {
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), india = /^Asia\/(Kolkata|Calcutta)$/.test(tz) || /[?&]inr=preview/.test(location.search);
+  const INR = {fridge: '₹1,282', plugin: '₹398'};
+  const line = amt => Object.assign(document.createElement('small'), {className: 'pfb-inr', textContent: `In India? It's about ${amt} at checkout, GST included.`});
+  const go = () => {
+    if (!document.getElementById('pfbNudgeCss')) { const st = document.createElement('style'); st.id = 'pfbNudgeCss';
+      st.textContent = '.pfb-inr{display:block;font-size:13px;opacity:.85;margin:4px 0 8px}.pfb-bsup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0;padding:14px 16px;border-radius:16px;background:#2b1d16;color:#f6ead4;font:600 15px/1.4 Manrope,system-ui,sans-serif}.pfb-bsup b{color:#f7c96b}.pfb-bsup a{flex:none;background:#f7c96b;color:#2b1d16;font-weight:800;text-decoration:none;border-radius:12px;padding:10px 16px}';
+      document.head.appendChild(st); }
+    const path = location.pathname;
+    if (india) {
+      const hp = document.querySelector('.hero-price'); if (hp && !hp.nextElementSibling?.classList.contains('pfb-inr')) hp.after(line(INR.fridge));
+      const pp = document.querySelector('main p.price');
+      if (pp && !document.querySelector('.pfb-inr')) { if (path.startsWith('/plugins/full-fridge-bundle')) pp.after(line(INR.fridge)); else if (/^\/plugins\/[a-z0-9-]+\/$/.test(path) && /\$9\b/.test(pp.textContent)) pp.after(line(INR.plugin)); }
+    }
+    if (/^\/(plugins\/)?butter-spread\/$/.test(path) && !document.querySelector('.pfb-bsup')) {
+      const box = document.createElement('div'); box.className = 'pfb-bsup';
+      box.innerHTML = '<span><b>Liked Butter Spread?</b> The other 16 are $29 together.</span><a href="/plugins/full-fridge-bundle/?src=bs-upsell">See the Full Fridge</a>';
+      const at = document.querySelector('main p.price') || document.getElementById('dlLead') || document.querySelector('main h1');
+      if (at) at.after(box);
+    }
+  };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', go) : go();
+} catch (e) {} })();
