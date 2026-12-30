@@ -186,3 +186,6 @@ window.pfbCode = () => { try { const o = JSON.parse(localStorage.getItem('pfb-co
   };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', go) : go();
 } catch (e) {} })();
+
+// One-question poll (assets/poll.js): 'What stopped you today?' Answers land as /event/poll-<answer>.
+(() => { try { const s = document.createElement('script'); s.src = '/assets/poll.js?v=20261230'; s.defer = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
