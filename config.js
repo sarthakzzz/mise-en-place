@@ -103,8 +103,15 @@ window.CONFIG = {
 // Our own page-view counter (no cookies, no personal data): one tiny beacon per page view to our Apps Script ('visit' action),
 // counted per day in the Sheet's Visits tab; daily totals at <signupEndpoint>?a=visits. Sends: path, referrer domain, time zone
 // (a rough country), language, and whether this browser has visited before. Skips bots, local tests and our own ?notrack browsers.
+// Bot / team filter (1 Jan 2027): no logging for automated browsers, crawlers that run JS, or our own browsers.
+// Mark a team browser once by opening any page with ?team=1 (sets localStorage pfb_team=1); ?team=0 clears it.
+window.pfbSkip = () => { try { const q = new URLSearchParams(location.search);
+  if (q.get('team') === '1') localStorage.setItem('pfb_team', '1'); else if (q.get('team') === '0') localStorage.removeItem('pfb_team');
+  if (q.has('notrack')) localStorage.setItem('pfb-notrack', '1');
+  return !!navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|render/i.test(navigator.userAgent || '')
+    || localStorage.getItem('pfb_team') === '1' || localStorage.getItem('pfb-notrack') === '1' || q.has('notrack'); } catch (e) { return true; } };
 (() => { try {
-  if (window.__pfbVisit || !/pluginsforbreakfast\.com$/.test(location.hostname) || navigator.webdriver) return; window.__pfbVisit = 1;
+  if (window.__pfbVisit || !/pluginsforbreakfast\.com$/.test(location.hostname) || pfbSkip()) return; window.__pfbVisit = 1;
   const q = new URLSearchParams(location.search); if (q.has('notrack')) localStorage.setItem('pfb-notrack', '1');
   if (localStorage.getItem('pfb-notrack') === '1') return;
   let ref = ''; try { const r = new URL(document.referrer); ref = r.hostname === location.hostname ? '' : r.hostname.replace(/^www\./, ''); } catch (e) {}
@@ -118,7 +125,7 @@ window.CONFIG = {
 } catch (e) {} })();
 
 // Click events for A/B checks: logged as Visit rows with path /event/<name> (same Apps Script 'visit' action, live site only, respects ?notrack)
-window.pfbEvent = name => { try { if (!/pluginsforbreakfast\.com$/.test(location.hostname) || navigator.webdriver || localStorage.getItem('pfb-notrack') === '1') return;
+window.pfbEvent = name => { try { if (!/pluginsforbreakfast\.com$/.test(location.hostname) || (window.pfbSkip && pfbSkip())) return;
   const ep = window.CONFIG.signupEndpoint, body = JSON.stringify({action: 'visit', path: '/event/' + String(name).slice(0, 40), ref: location.pathname.slice(0, 80), utm: (() => { try { return sessionStorage.getItem('pfb-src') || ''; } catch (e) { return ''; } })(), tz: '', lang: '', new: false, mobile: matchMedia('(max-width: 820px)').matches});
   if (ep && !(navigator.sendBeacon && navigator.sendBeacon(ep, new Blob([body], {type: 'text/plain;charset=utf-8'})))) fetch(ep, {method: 'POST', mode: 'no-cors', keepalive: true, headers: {'Content-Type': 'text/plain;charset=utf-8'}, body}); } catch (e) {} };
 // Next-plugin credits (autopilot tactic 12, 23 Nov): the first 25 Full Fridge buyers get their name in the next plugin's credits. Spots left = 25 - Full Fridge sold (sold.js).
@@ -188,4 +195,4 @@ window.pfbCode = () => { try { const o = JSON.parse(localStorage.getItem('pfb-co
 } catch (e) {} })();
 
 // One-question poll (assets/poll.js): 'What stopped you today?' Answers land as /event/poll-<answer>.
-(() => { try { const s = document.createElement('script'); s.src = '/assets/poll.js?v=20261230'; s.defer = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+(() => { try { const s = document.createElement('script'); s.src = '/assets/poll.js?v=20270101'; s.defer = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();

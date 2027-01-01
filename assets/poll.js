@@ -26,9 +26,15 @@
     });
     document.body.appendChild(box); ev('poll-shown-' + (why || 'page'));
   };
-  if (done()) return;
+  if (done() || (window.pfbSkip && pfbSkip() && !/[?&]poll=preview/.test(location.search))) return;
   // Plugin pages: 60 s of the tab being visible. Not if they already clicked buy this visit.
   const p = location.pathname, plug = /^\/(plugins\/(?!for\/)[a-z-]+\/|[a-z-]+\/)$/.test(p) && !/^\/(guides|install|support|work-with-us|free-plugins|plugins)\/$/.test(p);
   if (plug) { let t = 0; const iv = setInterval(() => { if (document.visibilityState !== 'visible') return; if (++t >= 60) { clearInterval(iv); try { if (sessionStorage.getItem('pfb-buyclick')) return; } catch (e) {} pfbPoll('page'); } }, 1000); }
+  // Home page (1 Jan): after 25 s of the tab being visible, or on exit intent (desktop: mouse leaves through the top) once they've scrolled past the price.
+  if (p === '/' || p === '/index.html') {
+    let t = 0; const iv = setInterval(() => { if (document.visibilityState !== 'visible') return; if (++t >= 25) { clearInterval(iv); try { if (sessionStorage.getItem('pfb-buyclick')) return; } catch (e) {} pfbPoll('home'); } }, 1000);
+    let past = false; addEventListener('scroll', () => { const h = document.querySelector('.hero-price'); if (h && h.getBoundingClientRect().bottom < 0) past = true; }, {passive: true});
+    document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0 && past && matchMedia('(pointer:fine)').matches) { try { if (sessionStorage.getItem('pfb-buyclick')) return; } catch (x) {} pfbPoll('exit'); } });
+  }
   document.addEventListener('click', e => { try { if (e.target.closest && e.target.closest('a[href*="gumroad"],a[href*="?add="],[data-gumroad],.buy,.add')) sessionStorage.setItem('pfb-buyclick', '1'); } catch (x) {} }, true);
 } catch (e) {} })();
