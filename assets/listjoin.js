@@ -28,11 +28,12 @@
     box.innerHTML = `<div class="lj-t">Welcome to the table${email ? ', ' + esc(email.split('@')[0]) : ''}! 🧈 Your 10% code: <span class="lj-code" title="Click to copy">${esc(code)}</span><small>Type it in the coupon box at checkout. One use only, and Butter Spread is on its way to your inbox too.</small></div>`;
     const c = box.querySelector('.lj-code'); c.onclick = () => { try { navigator.clipboard.writeText(code); c.textContent = 'Copied!'; setTimeout(() => c.textContent = code, 1200); } catch (e) {} };
   };
+  const ON = !!(C.maitredDiscount || {}).on;   // code off (1 Jan 2027): plain sign-up, no code promised
   boxes.forEach(box => {
     box.classList.add('lj');
-    const have = get(); if (have.code && !have.used && have.joined) { done(box, have.code, ''); return; }
-    box.innerHTML = `<div class="lj-t">Join the list, get a 10% Maître D' code<small>A short, tasty email when something new comes out of the oven. Unsubscribe any time.</small></div>
-      <form novalidate><label class="lj-hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" placeholder="you@studio.com" autocomplete="email" required aria-label="Your email"><button type="submit">Serve my code</button></form>`;
+    const have = get(); if (ON && have.code && !have.used && have.joined) { done(box, have.code, ''); return; }
+    box.innerHTML = `<div class="lj-t">${ON ? "Join the list, get a 10% Maître D' code" : 'Join the list, Butter Spread on the house'}<small>A short, tasty email when something new comes out of the oven. Unsubscribe any time.</small></div>
+      <form novalidate><label class="lj-hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" placeholder="you@studio.com" autocomplete="email" required aria-label="Your email"><button type="submit">${ON ? 'Serve my code' : 'Join'}</button></form>`;
     const f = box.querySelector('form'), btn = f.querySelector('button'), inp = f.querySelector('input[type=email]');
     f.addEventListener('submit', async e => {
       e.preventDefault(); const email = inp.value.trim().replace(/^mailto:/i, '');
@@ -42,10 +43,11 @@
       try {
         const j = await post({email, name: '', source: 'listjoin-' + page, consent: true, website: '', t: Date.now()}).catch(() => ({ok: true}));
         if (j && j.ok === false) throw (j.error || 0);
+        if (!ON) { box.innerHTML = `<div class="lj-t">Welcome to the table, ${esc(email.split('@')[0])}! 🧈<small>Butter Spread, our free stereo widener, is on its way to your inbox.</small></div>`; return; }
         let code = get().used ? '' : get().code;
         if (!code) { const r = await post({action: 'maitred', vid: vid(), email}); if (!r || !r.ok || !r.code) throw (r && r.error ? String(r.error) : 0); code = r.code; put({code, at: Date.now()}); }
         put({joined: Date.now()}); done(box, code, email);
-      } catch (err) { btn.disabled = false; btn.textContent = 'Serve my code';
+      } catch (err) { btn.disabled = false; btn.textContent = ON ? 'Serve my code' : 'Join';
         let m = box.querySelector('.lj-err'); if (!m) { m = document.createElement('small'); m.className = 'lj-err'; m.style.cssText = 'flex-basis:100%;color:#c4532f;font-weight:800'; box.appendChild(m); }
         m.textContent = typeof err === 'string' && err ? err : 'The kitchen is in a bit of a flap. Please try again in a minute.'; }
     });
