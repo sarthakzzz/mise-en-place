@@ -198,3 +198,10 @@ window.pfbCode = () => { try { const o = JSON.parse(localStorage.getItem('pfb-co
 
 // One-question poll (assets/poll.js): 'What stopped you today?' Answers land as /event/poll-<answer>.
 (() => { try { const s = document.createElement('script'); s.src = '/assets/poll.js?v=20270101'; s.defer = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+
+// In-app browsers (Facebook, Instagram, Line...): new windows and overlays are unreliable there, so Gumroad links open in the same tab (2 Jan 2027).
+window.pfbWebview = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|; wv\)/i.test(navigator.userAgent || '');
+document.addEventListener('click', e => { try { if (!window.pfbWebview) return; const a = e.target.closest && e.target.closest('a[href*="gumroad.com/l/"]'); if (!a) return;
+  e.preventDefault(); const u = a.href; try { window.pfbEvent && pfbEvent('webview-gumroad'); } catch (x) {} setTimeout(() => { location.href = u; }, 150); } catch (x) {} }, true);
+// Plugin pages: price + Buy now + phone trial handling (assets/buybox.js)
+if (/^\/plugins\/(?!for\/)[a-z0-9-]+\/$/.test(location.pathname)) (() => { const s = document.createElement('script'); s.src = '/assets/buybox.js?v=20270102'; s.defer = true; (document.head || document.documentElement).appendChild(s); })();

@@ -1212,7 +1212,7 @@ const gumLoad = () => { if (!GUM || gumLoad.done) return; gumLoad.done = true; c
 // gumroad.js is loaded only after a buy click (18 Dec): loaded earlier, it opens/preloads the checkout and Gumroad counts a checkout open for every visit.
 let gumRe = false;
 function gumOpen(a){ gumLoad(); let n = 0; const t = setInterval(() => { n++; if (gumReady) { clearInterval(t); setTimeout(() => { gumRe = true; try { a.click(); } finally { gumRe = false; } }, 400); } else if (n > 20) { clearInterval(t); window.open(a.href, '_blank', 'noopener'); } }, 250); }
-document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-gumroad-overlay-checkout]'); if (!a || gumReady || gumRe) return; e.preventDefault(); gumOpen(a); }, true);
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-gumroad-overlay-checkout]'); if (!a || gumReady || gumRe || window.pfbWebview) return; e.preventDefault(); gumOpen(a); }, true);
 function gumFill(){
   const gc = document.getElementById('gumco'), ways = document.getElementById('gumWays'), list = document.getElementById('gumList'), mb = document.getElementById('checkout'), note = document.getElementById('mbNote');
   if (!gc) return;
