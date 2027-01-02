@@ -50,7 +50,7 @@
     const name = (document.querySelector('h1') || {}).textContent || 'this plugin', link = location.origin + location.pathname + '?src=send-trial';
     const b = Object.assign(document.createElement('button'), {type: 'button', className: 'btn ghost', textContent: 'Send the free trial to my computer'});
     b.onclick = async () => { try { window.pfbEvent && pfbEvent('send-trial-' + id); } catch (x) {}
-      try { if (navigator.share) { await navigator.share({title: name + ' free trial', text: `${name}: free 3-day trial for Mac and Windows. Open this on your computer:`, url: link}); return; } } catch (x) { if (x && x.name === 'AbortError') return; }
+      try { if (navigator.share) { await navigator.share({title: name + ' free trial', text: `${name}: free 3-day trial for your computer. Open this on your computer:`, url: link}); return; } } catch (x) { if (x && x.name === 'AbortError') return; }
       try { await navigator.clipboard.writeText(link); } catch (x) {}
       let t = cta.parentNode.querySelector('.bb-copied'); if (!t) { t = document.createElement('p'); t.className = 'bb-copied'; cta.after(t); }
       t.textContent = 'Link copied. Open it on your Mac or PC (email or message it to yourself) to download the trial.'; };
