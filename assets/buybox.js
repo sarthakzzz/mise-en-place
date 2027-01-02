@@ -13,7 +13,8 @@
   for (const x of ((window.PFB_NEW || {}).slots || [])) if (x.id && x.gum) P[x.id] = x.gum;
   const slug = P[id]; if (!slug) return;
   let src = ''; try { src = sessionStorage.getItem('pfb-src') || ''; } catch (e) {}
-  const url = G.base + slug + (G.query || '').replace(/([?&])src=[^&]*/, '$1src=' + encodeURIComponent('site-page' + (src ? '-' + src.replace(/[^a-z0-9_:-]/gi, '').slice(0, 30) : '')));
+  let mdc = ''; try { const M = C.maitredDiscount || {}, s = JSON.parse(localStorage.getItem('pfb-md') || '{}'); if (M.on && M.code && s.code === M.code) mdc = '/' + encodeURIComponent(M.code); } catch (e) {}
+  const url = G.base + slug + mdc + (G.query || '').replace(/([?&])src=[^&]*/, '$1src=' + encodeURIComponent('site-page' + (src ? '-' + src.replace(/[^a-z0-9_:-]/gi, '').slice(0, 30) : '')));
   const F = C.flatPrices || {}, one = F.plugin || 9, phone = matchMedia('(pointer: coarse)').matches && innerWidth < 820;
   const css = document.createElement('style');
   css.textContent = '.bb-price{margin:14px 0 6px;font:700 22px/1.2 Fraunces,Georgia,serif}.bb-price small{font:500 15px/1.3 Inter,system-ui,sans-serif;opacity:.8}.bb-later{margin:6px 0 0;font-size:14px;opacity:.8}.bb-copied{font-size:14px;margin:6px 0 0}.bb-top{margin:-4px 0 14px;font-size:17px}.bb-top a{font-weight:700}';

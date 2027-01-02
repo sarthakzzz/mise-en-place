@@ -25,13 +25,13 @@
 @media (max-width:520px){.lj{padding:14px}.lj form{flex-basis:100%}.lj button{padding:11px 12px}}`;
   document.head.appendChild(css);
   const done = (box, code, email) => {
-    box.innerHTML = `<div class="lj-t">Welcome to the table${email ? ', ' + esc(email.split('@')[0]) : ''}! 🧈 Your 10% code: <span class="lj-code" title="Click to copy">${esc(code)}</span><small>Type it in the coupon box at checkout. One use only, and Butter Spread is on its way to your inbox too.</small></div>`;
+    box.innerHTML = `<div class="lj-t">Welcome to the table${email ? ', ' + esc(email.split('@')[0]) : ''}! 🧈 Your 10% code: <span class="lj-code" title="Click to copy">${esc(code)}</span><small>${(C.maitredDiscount || {}).code ? `10% off anything. <a href="https://breakfastplugins.gumroad.com/l/full-fridge/${esc(code)}">Use it on the Full Fridge</a>, or type it in the discount box at checkout.` : 'Type it in the coupon box at checkout. One use only.'} Butter Spread is on its way to your inbox too.</small></div>`;
     const c = box.querySelector('.lj-code'); c.onclick = () => { try { navigator.clipboard.writeText(code); c.textContent = 'Copied!'; setTimeout(() => c.textContent = code, 1200); } catch (e) {} };
   };
   const ON = !!(C.maitredDiscount || {}).on;   // code off (1 Jan 2027): plain sign-up, no code promised
   boxes.forEach(box => {
     box.classList.add('lj');
-    const have = get(); if (ON && have.code && !have.used && have.joined) { done(box, have.code, ''); return; }
+    const have = get(), MDC0 = (C.maitredDiscount || {}).code; if (ON && have.code && !have.used && have.joined && (!MDC0 || have.code === MDC0)) { done(box, have.code, ''); return; }
     box.innerHTML = `<div class="lj-t">${ON ? "Join the list, get a 10% Maître D' code" : 'Join the list, Butter Spread on the house'}<small>A short, tasty email when something new comes out of the oven. Unsubscribe any time.</small></div>
       <form novalidate><label class="lj-hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" placeholder="you@studio.com" autocomplete="email" required aria-label="Your email"><button type="submit">${ON ? 'Serve my code' : 'Join'}</button></form>`;
     const f = box.querySelector('form'), btn = f.querySelector('button'), inp = f.querySelector('input[type=email]');
@@ -44,6 +44,7 @@
         const j = await post({email, name: '', source: 'listjoin-' + page, consent: true, website: '', t: Date.now()}).catch(() => ({ok: true}));
         if (j && j.ok === false) throw (j.error || 0);
         if (!ON) { box.innerHTML = `<div class="lj-t">Welcome to the table, ${esc(email.split('@')[0])}! 🧈<small>Butter Spread, our free stereo widener, is on its way to your inbox.</small></div>`; return; }
+        const MDC = (C.maitredDiscount || {}).code; if (MDC) { put({code: MDC, at: Date.now(), joined: Date.now()}); done(box, MDC, email); return; }
         let code = get().used ? '' : get().code;
         if (!code) { const r = await post({action: 'maitred', vid: vid(), email}); if (!r || !r.ok || !r.code) throw (r && r.error ? String(r.error) : 0); code = r.code; put({code, at: Date.now()}); }
         put({joined: Date.now()}); done(box, code, email);

@@ -59,7 +59,8 @@ window.CONFIG = {
   gumroad: { base: 'https://breakfastplugins.gumroad.com/l/', query: '?wanted=true&src=site', products: { fridge: 'full-fridge', lifetime: 'lifetime',
     oc: 'orange-crusher', pc: 'popping-candy', ss: 'spice-shelf-eq', ps: 'popcorn-sandwich-compressor', sd: 'spaghetti-delay', ff: 'food-fight', bo: 'bread-oven-reverb',
     ct: 'cherry-on-the-top-mastering', gp: 'ghost-pepper-clipper', hp: 'hot-o-pan', gg: 'gummy-gate', mc: 'milkshake-chorus', bt: 'burnt-toast-tape-machine', nf: 'noodle-filter', mg: 'muesli-granular' } },
-  flatPrices: { plugin: 9, fridge: 29, lifetime: 49 },   // PRICE RESET (Sarthak 8 Dec + 16 Dec "Fix that please"): was 19 / 50 / 99, matches Gumroad
+  flatPrices: { plugin: 3, fridge: 29, lifetime: 49 },  pwyw: true,   // PWYW singles from $3 (suggested $9), 1 Jan 2027
+    // PRICE RESET (Sarthak 8 Dec + 16 Dec "Fix that please"): was 19 / 50 / 99, matches Gumroad
   moonbaseCheckout: false,                     // Moonbase still has the old prices: paid baskets check out on Gumroad only. Free Butter Spread still uses Moonbase.
   basketDeal: false,                          // hides the 2/3/4+ plugins 10/15/20% basket discount line; true shows it again
   clubPrice: 90,                              // Breakfast Club price (a promotion, renewals also $90; shown as $150 struck through)
@@ -82,7 +83,7 @@ window.CONFIG = {
   // on: false keeps it hidden (preview any time with ?catch=test). Rewards: plugin50, fridge50, month50 (first month of the Club, once that exists).
   retention: { on: true, variation: 'monthly-pass', price: 5 },   // $5 stay offer on cancel: STAY codes from the Apps Script 'stay' action (live 10 Nov); off = email The Chef
   partingGift: { on: true },   // 6-month plugin gift when someone cancels anyway: GIFT codes via the Apps Script 'parting' action, always a one-plugin checkout (live 10 Nov)
-  maitredDiscount: { on: false },   // OFF 1 Jan 2027: the codes are Moonbase codes and checkout is Gumroad only, so they'd fail. Back on once a Gumroad code exists.
+  maitredDiscount: { on: true, code: 'CHEF-MAITRED' },   // 2 Jan 2027: one shared Gumroad offer code (10% off everything). The old single-use Moonbase codes are ignored.
      // Maître D' 10% code from the Apps Script 'maitred' action (live 10 Nov)
   // Follow us, get 10% off (home page, above the footer). Honour system; hands out the visitor's one Maître D' code.
   followOffer: { on: true, profiles: [['Instagram', 'https://www.instagram.com/pluginsforbreakfast'], ['TikTok', 'https://www.tiktok.com/@pluginsforbreakfast'], ['YouTube', 'https://www.youtube.com/@pluginsforbreakfast'], ['X', 'https://x.com/PFBAudio'], ['Threads', 'https://www.threads.com/@pluginsforbreakfast'], ['Pinterest', 'https://www.pinterest.com/pluginsforbreakfast']] },
@@ -174,8 +175,8 @@ window.pfbCode = () => { try { const o = JSON.parse(localStorage.getItem('pfb-co
 // No crossed-out prices, no countdowns.
 (() => { try {
   const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), india = /^Asia\/(Kolkata|Calcutta)$/.test(tz) || /[?&]inr=preview/.test(location.search);
-  const INR = {fridge: '₹1,282', plugin: '₹398'};
-  const line = amt => Object.assign(document.createElement('small'), {className: 'pfb-inr', textContent: `In India? It's about ${amt} at checkout, GST included.`});
+  const INR = {fridge: 'about ₹1,282', plugin: 'from about ₹120'};
+  const line = amt => Object.assign(document.createElement('small'), {className: 'pfb-inr', textContent: `In India? It's ${amt} at checkout, GST included.`});
   const go = () => {
     if (!document.getElementById('pfbNudgeCss')) { const st = document.createElement('style'); st.id = 'pfbNudgeCss';
       st.textContent = '.pfb-inr{display:block;font-size:13px;opacity:.85;margin:4px 0 8px}.pfb-bsup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0;padding:14px 16px;border-radius:16px;background:#2b1d16;color:#f6ead4;font:600 15px/1.4 Manrope,system-ui,sans-serif}.pfb-bsup b{color:#f7c96b}.pfb-bsup a{flex:none;background:#f7c96b;color:#2b1d16;font-weight:800;text-decoration:none;border-radius:12px;padding:10px 16px}';
@@ -184,7 +185,7 @@ window.pfbCode = () => { try { const o = JSON.parse(localStorage.getItem('pfb-co
     if (india) {
       const hp = document.querySelector('.hero-price'); if (hp && !hp.nextElementSibling?.classList.contains('pfb-inr')) hp.after(line(INR.fridge));
       const pp = document.querySelector('main p.price');
-      if (pp && !document.querySelector('.pfb-inr')) { if (path.startsWith('/plugins/full-fridge-bundle')) pp.after(line(INR.fridge)); else if (/^\/plugins\/[a-z0-9-]+\/$/.test(path) && /\$9\b/.test(pp.textContent)) pp.after(line(INR.plugin)); }
+      if (pp && !document.querySelector('.pfb-inr')) { if (path.startsWith('/plugins/full-fridge-bundle')) pp.after(line(INR.fridge)); else if (/^\/plugins\/[a-z0-9-]+\/$/.test(path) && /\$3\b/.test(pp.textContent)) pp.after(line(INR.plugin)); }
     }
     if (/^\/(plugins\/)?butter-spread\/$/.test(path) && !document.querySelector('.pfb-bsup')) {
       const box = document.createElement('div'); box.className = 'pfb-bsup';

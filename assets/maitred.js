@@ -9,13 +9,14 @@
   const mdGet = () => { try { return JSON.parse(localStorage.getItem(mdKey) || '{}'); } catch (e) { return {}; } };
   const mdPut = o => { try { localStorage.setItem(mdKey, JSON.stringify(Object.assign(mdGet(), o))); } catch (e) {} };
   const mdVid = () => { let v = mdGet().vid; if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); mdPut({vid: v}); } return v; };
-  window.pfbMd = { get code(){ if (!MD.on) return ''; const s = mdGet(); return s.code && !s.used ? s.code : ''; }, used(){ mdPut({used: Date.now()}); },
+  window.pfbMd = { get code(){ if (!MD.on) return ''; const s = mdGet(); if (MD.code) return s.code === MD.code ? MD.code : ''; return s.code && !s.used ? s.code : ''; }, used(){ mdPut({used: Date.now()}); },
     // one code per visitor, shared by the Maître D' chat and the follow-for-10% offer
-    async fetch(){ const s = mdGet(); if (s.code) return s.used ? '' : s.code; if (!MD.on) return '';
+    async fetch(){ if (!MD.on) return ''; if (MD.code) { mdPut({code: MD.code, at: Date.now()}); return MD.code; } const s = mdGet(); if (s.code) return s.used ? '' : s.code;
       const r = await (await fetch(MD.endpoint || C.signupEndpoint, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: 'maitred', vid: mdVid()})})).json();
       if (!r || !r.ok || !r.code) throw (r && r.error ? String(r.error) : 0); mdPut({code: r.code, at: Date.now()}); return r.code; } };
   const discount = () => {
     if (!MD.on) { const F = C.flatPrices || {}; return `No codes on the menu right now, sorry! The best deal in the house is the <a href="/plugins/full-fridge-bundle/?src=maitred">Full Fridge</a>: all 17 plugins for $${F.fridge || 29}, paid once. And every plugin has a free 3-day trial, so you can <a href="${root}#trial">taste before you buy</a>.`; }
+    if (MD.code) { mdPut({code: MD.code, at: Date.now()}); try { window.pfbEvent && pfbEvent('maitred-code'); } catch (e) {} return `Psst, the Chef says yes! 10% off anything: <b>${MD.code}</b>. It goes in by itself when you check out from our basket or a Buy now button. Or grab all 17 with it already applied: <a href="https://breakfastplugins.gumroad.com/l/full-fridge/${MD.code}?wanted=true&src=maitred">Full Fridge with 10% off</a>. Bon appétit!`; }
     const have = window.pfbMd.code; if (have) return `For you? Always. Your extra 10% code is <b>${have}</b>. If the checkout doesn't show it already, type it into the coupon box there.`;
     const id = 'md' + Date.now(); setTimeout(async () => { const el = document.getElementById(id); try {
         const r = await (await fetch(MD.endpoint || C.signupEndpoint, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: 'maitred', vid: mdVid()})})).json();
